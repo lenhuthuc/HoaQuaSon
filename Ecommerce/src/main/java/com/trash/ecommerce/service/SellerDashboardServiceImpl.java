@@ -48,11 +48,6 @@ public class SellerDashboardServiceImpl implements SellerDashboardService {
                 .collect(Collectors.toList());
 
         BigDecimal totalRevenue = BigDecimal.ZERO;
-<<<<<<< HEAD
-    BigDecimal refundedRevenue = BigDecimal.ZERO;
-        int pendingOrders = 0, shippedOrders = 0, completedOrders = 0, cancelledOrders = 0;
-    int refundedOrders = 0;
-=======
         BigDecimal refundedRevenue = BigDecimal.ZERO;
         int pendingOrders = 0, shippedOrders = 0, completedOrders = 0, cancelledOrders = 0;
         int refundedOrders = 0;
@@ -61,7 +56,6 @@ public class SellerDashboardServiceImpl implements SellerDashboardService {
         LocalDate today = LocalDate.now(ZoneId.systemDefault());
         LocalDate startDate = today.minusDays(364);
         DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
->>>>>>> c7dc673bec50adec27314e8a8d1b2559074a7e8a
 
         // Top products tracking
         Map<Long, SellerDashboardDTO.TopProductDTO> topMap = new HashMap<>();
@@ -76,13 +70,9 @@ public class SellerDashboardServiceImpl implements SellerDashboardService {
             }
 
             if (order.getStatus() == OrderStatus.FINISHED) {
-<<<<<<< HEAD
-=======
                 LocalDate orderDate = order.getCreateAt() != null
                         ? order.getCreateAt().toInstant().atZone(ZoneId.systemDefault()).toLocalDate()
                         : null;
-
->>>>>>> c7dc673bec50adec27314e8a8d1b2559074a7e8a
                 for (OrderItem oi : order.getOrderItems()) {
                     if (productIds.contains(oi.getProduct().getId())) {
                         BigDecimal lineTotal = oi.getPrice().multiply(BigDecimal.valueOf(oi.getQuantity()));
@@ -112,13 +102,9 @@ public class SellerDashboardServiceImpl implements SellerDashboardService {
             }
         }
 
-<<<<<<< HEAD
-=======
         for (LocalDate date = startDate; !date.isAfter(today); date = date.plusDays(1)) {
             revenueByDate.computeIfAbsent(date, key -> BigDecimal.ZERO);
         }
-
->>>>>>> c7dc673bec50adec27314e8a8d1b2559074a7e8a
         for (ReturnRequest returnRequest : sellerReturns) {
             if (returnRequest.getStatus() == ReturnStatus.REFUNDED) {
                 refundedOrders++;
