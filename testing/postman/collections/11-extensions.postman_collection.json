@@ -1,0 +1,2212 @@
+{
+  "info": {
+    "_postman_id": "hqs-11-extensions",
+    "name": "Hoa Qua Son - 11 Extensions (3.11)",
+    "description": "Nhóm 3.11: Chức năng mở rộng chia làm 9 thư mục con (50 endpoint).\n\n- Trạng thái M1 (Bước 13): Khung skeleton (50 endpoint, 1 request/endpoint, toàn bộ Not Run).\n- Điều kiện môi trường: Mặc định cho Traceability/Stories/Messages/Notifications/Coins/Upload/Facebook; profile livestream hoặc ai cho các thư mục tương ứng.\n- Việc của thành viên ở M2: viết `pm.test(...)`, điền biến ID, tạo dữ liệu thử phụ cho ca sửa/xóa, và nhân bản request để test đủ happy path / negative / phân quyền / RISK.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 - Traceability & Farming Journal",
+      "item": [
+        {
+          "name": "API-TRACE-01 - GET /api/seller/batches",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-TRACE-01 (FR-TRACE-01 · BR-50).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{sellerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/seller/batches",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "seller",
+                "batches"
+              ]
+            },
+            "description": "- **Mã API:** API-TRACE-01\n- **SRS (FR / BR):** FR-TRACE-01 · BR-50\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-01\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Đã dùng ở seed 11.5 (8 lô) · Sẵn sàng giao M2\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+          }
+        },
+        {
+          "name": "API-TRACE-02 - POST /api/seller/batches",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-TRACE-02 (FR-TRACE-01 · BR-50).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{sellerToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/seller/batches",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "seller",
+                "batches"
+              ]
+            },
+            "description": "- **Mã API:** API-TRACE-02\n- **SRS (FR / BR):** FR-TRACE-01 · BR-50\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-01\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Đã dùng ở seed 11.5 · Sẵn sàng giao M2\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"batchName\": \"Lo nong san test M2\",\n  \"cropType\": \"Xoai cat\",\n  \"startDate\": \"2026-12-01\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "API-TRACE-03 - POST /api/farming-journal",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-TRACE-03 (FR-TRACE-01 · BR-50).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{sellerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/farming-journal",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "farming-journal"
+              ]
+            },
+            "description": "- **Mã API:** API-TRACE-03\n- **SRS (FR / BR):** FR-TRACE-01 · BR-50\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-02, ENV-05\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Sẵn sàng giao M2 (lưu MongoDB)\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "data",
+                  "value": "{\n  \"batchId\": \"{{batchId}}\",\n  \"note\": \"Bon phan huu co (test M2)\",\n  \"activityType\": \"FERTILIZING\",\n  \"weatherCondition\": \"SUNNY\"\n}",
+                  "type": "text",
+                  "disabled": false,
+                  "contentType": "application/json"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": [],
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "API-TRACE-04 - GET /api/farming-journal/batch/{batchId}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-TRACE-04 (FR-TRACE-01 · BR-50).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{sellerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/farming-journal/batch/{{batchId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "farming-journal",
+                "batch",
+                "{{batchId}}"
+              ]
+            },
+            "description": "- **Mã API:** API-TRACE-04\n- **SRS (FR / BR):** FR-TRACE-01 · BR-50\n- **Quyền:** Authenticated (JWT — /api/farming-journal/** cần JWT)\n- **Profile & ENV:** Mặc định · ENV-02\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Sẵn sàng giao M2\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+          }
+        },
+        {
+          "name": "API-TRACE-05 - GET /api/farming-journal/my-entries",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-TRACE-05 (FR-TRACE-01 · BR-50).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{sellerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/farming-journal/my-entries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "farming-journal",
+                "my-entries"
+              ]
+            },
+            "description": "- **Mã API:** API-TRACE-05\n- **SRS (FR / BR):** FR-TRACE-01 · BR-50\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-02\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Sẵn sàng giao M2\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+          }
+        },
+        {
+          "name": "API-TRACE-06 - GET /api/farming-journal/media",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-TRACE-06 (FR-TRACE-01 · BR-50).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{sellerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/farming-journal/media?url={{mediaUrl}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "farming-journal",
+                "media"
+              ],
+              "query": [
+                {
+                  "key": "url",
+                  "value": "{{mediaUrl}}",
+                  "disabled": false
+                }
+              ]
+            },
+            "description": "- **Mã API:** API-TRACE-06\n- **SRS (FR / BR):** FR-TRACE-01 · BR-50\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-05\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Sẵn sàng giao M2\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+          }
+        },
+        {
+          "name": "API-TRACE-07 - GET /api/farming-journal/media/{filename}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-TRACE-07 (FR-TRACE-01 · BR-50).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{sellerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/farming-journal/media/{{mediaFilename}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "farming-journal",
+                "media",
+                "{{mediaFilename}}"
+              ]
+            },
+            "description": "- **Mã API:** API-TRACE-07\n- **SRS (FR / BR):** FR-TRACE-01 · BR-50\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-05\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Sẵn sàng giao M2\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+          }
+        },
+        {
+          "name": "API-TRACE-08 - DELETE /api/farming-journal/{id}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-TRACE-08 (FR-TRACE-01 · BR-50).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{sellerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/farming-journal/{{journalId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "farming-journal",
+                "{{journalId}}"
+              ]
+            },
+            "description": "- **Mã API:** API-TRACE-08\n- **SRS (FR / BR):** FR-TRACE-01 · BR-50\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-02\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Sẵn sàng giao M2\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+          }
+        },
+        {
+          "name": "API-TRACE-09 - GET /api/traceability/{batchId}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-TRACE-09 (FR-TRACE-02 · BR-50).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/traceability/{{batchId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "traceability",
+                "{{batchId}}"
+              ]
+            },
+            "description": "- **Mã API:** API-TRACE-09\n- **SRS (FR / BR):** FR-TRACE-02 · BR-50\n- **Quyền:** Public (GET permitAll)\n- **Profile & ENV:** Mặc định · ENV-01, ENV-02\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Sẵn sàng giao M2 (dùng UUID lô từ seed 11.5)\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+          }
+        },
+        {
+          "name": "API-TRACE-10 - POST /api/traceability/{batchId}/generate-qr",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-TRACE-10 (FR-TRACE-02 · BR-50).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{sellerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/traceability/{{batchId}}/generate-qr",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "traceability",
+                "{{batchId}}",
+                "generate-qr"
+              ],
+              "query": [
+                {
+                  "key": "baseUrl",
+                  "value": "http://localhost:3001",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "- **Mã API:** API-TRACE-10\n- **SRS (FR / BR):** FR-TRACE-02 · BR-50\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-01\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Sẵn sàng giao M2\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+          }
+        },
+        {
+          "name": "API-TRACE-11 - GET /api/traceability/{batchId}/qr-base64",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-TRACE-11 (FR-TRACE-02 · BR-50).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/traceability/{{batchId}}/qr-base64",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "traceability",
+                "{{batchId}}",
+                "qr-base64"
+              ],
+              "query": [
+                {
+                  "key": "baseUrl",
+                  "value": "http://localhost:3001",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "- **Mã API:** API-TRACE-11\n- **SRS (FR / BR):** FR-TRACE-02 · BR-50\n- **Quyền:** Public (GET permitAll)\n- **Profile & ENV:** Mặc định · ENV-01\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Sẵn sàng giao M2\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 - Stories",
+      "item": [
+        {
+          "name": "API-STORY-01 - GET /api/stories",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-STORY-01 (FR-STORY-01 · BR-50, BR-51).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/stories",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "stories"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0",
+                  "disabled": true
+                },
+                {
+                  "key": "size",
+                  "value": "20",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "- **Mã API:** API-STORY-01\n- **SRS (FR / BR):** FR-STORY-01 · BR-50, BR-51\n- **Quyền:** Public (GET permitAll)\n- **Profile & ENV:** Mặc định · ENV-01\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Sẵn sàng giao M2\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+          }
+        },
+        {
+          "name": "API-STORY-02 - GET /api/stories/seller/{sellerId}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-STORY-02 (FR-STORY-01 · BR-50, BR-51).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/stories/seller/{{sellerId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "stories",
+                "seller",
+                "{{sellerId}}"
+              ]
+            },
+            "description": "- **Mã API:** API-STORY-02\n- **SRS (FR / BR):** FR-STORY-01 · BR-50, BR-51\n- **Quyền:** Public (GET permitAll)\n- **Profile & ENV:** Mặc định · ENV-01\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Sẵn sàng giao M2\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+          }
+        },
+        {
+          "name": "API-STORY-03 - GET /api/seller/stories/my",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-STORY-03 (FR-STORY-01 · BR-50, BR-51).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{sellerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/seller/stories/my",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "seller",
+                "stories",
+                "my"
+              ]
+            },
+            "description": "- **Mã API:** API-STORY-03\n- **SRS (FR / BR):** FR-STORY-01 · BR-50, BR-51\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-01\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Sẵn sàng giao M2\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+          }
+        },
+        {
+          "name": "API-STORY-04 - POST /api/seller/stories",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-STORY-04 (FR-STORY-01 · BR-50, BR-51).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{sellerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/seller/stories",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "seller",
+                "stories"
+              ]
+            },
+            "description": "- **Mã API:** API-STORY-04\n- **SRS (FR / BR):** FR-STORY-01 · BR-50, BR-51\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-01, ENV-05\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Sẵn sàng giao M2\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "title",
+                  "value": "Nhat ky thu hoach (test M2)",
+                  "type": "text",
+                  "disabled": false
+                },
+                {
+                  "key": "media",
+                  "type": "file",
+                  "src": [],
+                  "disabled": false
+                },
+                {
+                  "key": "content",
+                  "value": "Thu hoach sang som",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "activityType",
+                  "value": "HARVESTING",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "batchId",
+                  "value": "{{batchId}}",
+                  "type": "text",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "API-STORY-05 - DELETE /api/seller/stories/{id}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-STORY-05 (FR-STORY-01 · BR-50, BR-51).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{sellerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/seller/stories/{{storyId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "seller",
+                "stories",
+                "{{storyId}}"
+              ]
+            },
+            "description": "- **Mã API:** API-STORY-05\n- **SRS (FR / BR):** FR-STORY-01 · BR-50, BR-51\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-01\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Sẵn sàng giao M2\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 - Messages",
+      "item": [
+        {
+          "name": "API-MSG-01 - GET /api/messages/conversations",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-MSG-01 (FR-MSG-01 · BR-52).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{buyerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/messages/conversations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "messages",
+                "conversations"
+              ]
+            },
+            "description": "- **Mã API:** API-MSG-01\n- **SRS (FR / BR):** FR-MSG-01 · BR-52\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-01\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Sẵn sàng giao M2\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+          }
+        },
+        {
+          "name": "API-MSG-02 - POST /api/messages/conversations/{otherUserId}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-MSG-02 (FR-MSG-01 · BR-52).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{buyerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/messages/conversations/{{otherUserId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "messages",
+                "conversations",
+                "{{otherUserId}}"
+              ]
+            },
+            "description": "- **Mã API:** API-MSG-02\n- **SRS (FR / BR):** FR-MSG-01 · BR-52\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-01\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Sẵn sàng giao M2\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+          }
+        },
+        {
+          "name": "API-MSG-03 - GET /api/messages/conversations/{conversationId}/messages",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-MSG-03 (FR-MSG-01 · BR-52).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{buyerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/messages/conversations/{{conversationId}}/messages",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "messages",
+                "conversations",
+                "{{conversationId}}",
+                "messages"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0",
+                  "disabled": true
+                },
+                {
+                  "key": "size",
+                  "value": "50",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "- **Mã API:** API-MSG-03\n- **SRS (FR / BR):** FR-MSG-01 · BR-52\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-01\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Sẵn sàng giao M2\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+          }
+        },
+        {
+          "name": "API-MSG-04 - POST /api/messages/conversations/{conversationId}/messages",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-MSG-04 (FR-MSG-01 · BR-52).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{buyerToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/messages/conversations/{{conversationId}}/messages",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "messages",
+                "conversations",
+                "{{conversationId}}",
+                "messages"
+              ]
+            },
+            "description": "- **Mã API:** API-MSG-04\n- **SRS (FR / BR):** FR-MSG-01 · BR-52\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-01\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Sẵn sàng giao M2\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"Xin chao shop (test M2)\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "API-MSG-05 - DELETE /api/messages/conversations/{conversationId}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-MSG-05 (FR-MSG-01 · BR-52).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{buyerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/messages/conversations/{{conversationId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "messages",
+                "conversations",
+                "{{conversationId}}"
+              ]
+            },
+            "description": "- **Mã API:** API-MSG-05\n- **SRS (FR / BR):** FR-MSG-01 · BR-52\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-01\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Sẵn sàng giao M2\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 - Notifications",
+      "item": [
+        {
+          "name": "API-NOTI-01 - GET /api/notifications",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-NOTI-01 (FR-NOTI-01 · BR-52).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{buyerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/notifications",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "notifications"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0",
+                  "disabled": true
+                },
+                {
+                  "key": "size",
+                  "value": "20",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "- **Mã API:** API-NOTI-01\n- **SRS (FR / BR):** FR-NOTI-01 · BR-52\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-01\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Sẵn sàng giao M2 (seller01/02 đã có sẵn 3 thông báo duyệt hồ sơ)\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+          }
+        },
+        {
+          "name": "API-NOTI-02 - GET /api/notifications/unread-count",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-NOTI-02 (FR-NOTI-01 · BR-52).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{buyerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/notifications/unread-count",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "notifications",
+                "unread-count"
+              ]
+            },
+            "description": "- **Mã API:** API-NOTI-02\n- **SRS (FR / BR):** FR-NOTI-01 · BR-52\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-01\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Sẵn sàng giao M2\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+          }
+        },
+        {
+          "name": "API-NOTI-03 - POST /api/notifications/{id}/read",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-NOTI-03 (FR-NOTI-01 · BR-52).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{buyerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/notifications/{{notificationId}}/read",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "notifications",
+                "{{notificationId}}",
+                "read"
+              ]
+            },
+            "description": "- **Mã API:** API-NOTI-03\n- **SRS (FR / BR):** FR-NOTI-01 · BR-52\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-01\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Sẵn sàng giao M2\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+          }
+        },
+        {
+          "name": "API-NOTI-04 - POST /api/notifications/read-all",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-NOTI-04 (FR-NOTI-01 · BR-52).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{buyerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/notifications/read-all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "notifications",
+                "read-all"
+              ]
+            },
+            "description": "- **Mã API:** API-NOTI-04\n- **SRS (FR / BR):** FR-NOTI-01 · BR-52\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-01\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Sẵn sàng giao M2\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 - AgriCoin & Trust Score",
+      "item": [
+        {
+          "name": "API-COIN-01 - GET /api/coins/balance",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-COIN-01 (FR-COIN-01 · BR-53).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{buyerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/coins/balance",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "coins",
+                "balance"
+              ]
+            },
+            "description": "- **Mã API:** API-COIN-01\n- **SRS (FR / BR):** FR-COIN-01 · BR-53\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-01\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Sẵn sàng giao M2\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+          }
+        },
+        {
+          "name": "API-COIN-02 - GET /api/coins/history",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-COIN-02 (FR-COIN-01 · BR-53).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{buyerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/coins/history",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "coins",
+                "history"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0",
+                  "disabled": true
+                },
+                {
+                  "key": "size",
+                  "value": "20",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "- **Mã API:** API-COIN-02\n- **SRS (FR / BR):** FR-COIN-01 · BR-53\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-01\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Sẵn sàng giao M2\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+          }
+        },
+        {
+          "name": "API-TRUST-01 - GET /api/trust-score/{sellerId}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-TRUST-01 (FR-TRUST-01 · BR-53).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/trust-score/{{sellerId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "trust-score",
+                "{{sellerId}}"
+              ]
+            },
+            "description": "- **Mã API:** API-TRUST-01\n- **SRS (FR / BR):** FR-TRUST-01 · BR-53\n- **Quyền:** Public (GET permitAll)\n- **Profile & ENV:** Mặc định · ENV-01\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Sẵn sàng giao M2\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+          }
+        },
+        {
+          "name": "API-TRUST-02 - POST /api/trust-score/recalculate",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-TRUST-02 (FR-TRUST-01 · BR-53).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{sellerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/trust-score/recalculate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "trust-score",
+                "recalculate"
+              ]
+            },
+            "description": "- **Mã API:** API-TRUST-02\n- **SRS (FR / BR):** FR-TRUST-01 · BR-53\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-01\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Sẵn sàng giao M2\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 - Gateway Upload",
+      "item": [
+        {
+          "name": "API-UPL-01 - POST /api/upload/image",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-UPL-01 (FR-TRACE-01 · BR-50).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{buyerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/upload/image",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "upload",
+                "image"
+              ]
+            },
+            "description": "- **Mã API:** API-UPL-01\n- **SRS (FR / BR):** FR-TRACE-01 · BR-50\n- **Quyền:** Authenticated (JWT tại Gateway)\n- **Profile & ENV:** Mặc định · ENV-13\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Sẵn sàng giao M2 (ghi đĩa gateway_uploads + trích EXIF GPS)\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": [],
+                  "disabled": false
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "API-UPL-02 - POST /api/upload/multiple",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-UPL-02 (FR-TRACE-01 · BR-50).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{buyerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/upload/multiple",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "upload",
+                "multiple"
+              ]
+            },
+            "description": "- **Mã API:** API-UPL-02\n- **SRS (FR / BR):** FR-TRACE-01 · BR-50\n- **Quyền:** Authenticated (JWT tại Gateway)\n- **Profile & ENV:** Mặc định · ENV-13\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Sẵn sàng giao M2\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "images",
+                  "type": "file",
+                  "src": [],
+                  "disabled": false
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 - Livestream",
+      "item": [
+        {
+          "name": "API-LIVE-01 - GET /api/livestream/active",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-LIVE-01 (FR-LIVE-01 · BR-54).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/livestream/active",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "livestream",
+                "active"
+              ]
+            },
+            "description": "- **Mã API:** API-LIVE-01\n- **SRS (FR / BR):** FR-LIVE-01 · BR-54\n- **Quyền:** Public (optionalAuth)\n- **Profile & ENV:** Mặc định (Redis) · ENV-03\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Kiểm chứng cùng Bước 15 (tạo phòng không cần MediaMTX; phát video cần profile livestream)\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+          }
+        },
+        {
+          "name": "API-LIVE-02 - GET /api/livestream/{streamKey}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-LIVE-02 (FR-LIVE-01 · BR-54).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/livestream/{{streamKey}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "livestream",
+                "{{streamKey}}"
+              ]
+            },
+            "description": "- **Mã API:** API-LIVE-02\n- **SRS (FR / BR):** FR-LIVE-01 · BR-54\n- **Quyền:** Public (optionalAuth)\n- **Profile & ENV:** Mặc định (Redis) · ENV-03\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Kiểm chứng ở Bước 15\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+          }
+        },
+        {
+          "name": "API-LIVE-03 - GET /api/livestream/{streamKey}/chat-history",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-LIVE-03 (FR-LIVE-01 · BR-54).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/livestream/{{streamKey}}/chat-history",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "livestream",
+                "{{streamKey}}",
+                "chat-history"
+              ]
+            },
+            "description": "- **Mã API:** API-LIVE-03\n- **SRS (FR / BR):** FR-LIVE-01 · BR-54\n- **Quyền:** Public (optionalAuth)\n- **Profile & ENV:** Mặc định (Redis) · ENV-03\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Kiểm chứng ở Bước 15\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+          }
+        },
+        {
+          "name": "API-LIVE-04 - POST /api/livestream/start",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-LIVE-04 (FR-LIVE-01 · BR-54).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{sellerToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/livestream/start",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "livestream",
+                "start"
+              ]
+            },
+            "description": "- **Mã API:** API-LIVE-04\n- **SRS (FR / BR):** FR-LIVE-01 · BR-54\n- **Quyền:** Authenticated (JWT tại Gateway)\n- **Profile & ENV:** livestream · ENV-03, ENV-14\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Chờ Bước 15 (profile livestream để test trọn luồng với MediaMTX)\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Phien live test M2\",\n  \"products\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "API-LIVE-05 - PUT /api/livestream/{streamKey}/products",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-LIVE-05 (FR-LIVE-01 · BR-54).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{sellerToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/livestream/{{streamKey}}/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "livestream",
+                "{{streamKey}}",
+                "products"
+              ]
+            },
+            "description": "- **Mã API:** API-LIVE-05\n- **SRS (FR / BR):** FR-LIVE-01 · BR-54\n- **Quyền:** Authenticated (JWT chủ phòng)\n- **Profile & ENV:** livestream · ENV-03, ENV-14\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Chờ Bước 15\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"products\": [\n    {\n      \"id\": 1,\n      \"name\": \"Xoai cat\",\n      \"price\": 50000,\n      \"quantity\": 10\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "API-LIVE-06 - POST /api/livestream/stop",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-LIVE-06 (FR-LIVE-01 · BR-54).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{sellerToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/livestream/stop",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "livestream",
+                "stop"
+              ]
+            },
+            "description": "- **Mã API:** API-LIVE-06\n- **SRS (FR / BR):** FR-LIVE-01 · BR-54\n- **Quyền:** Authenticated (JWT chủ phòng)\n- **Profile & ENV:** livestream · ENV-03, ENV-14\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Chờ Bước 15\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"streamKey\": \"{{streamKey}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "API-LIVE-07 - POST /api/livestream/{streamKey}/order",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-LIVE-07 (FR-LIVE-02 · BR-11, BR-14, BR-16, BR-19, BR-54).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{buyerToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/livestream/{{streamKey}}/order",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "livestream",
+                "{{streamKey}}",
+                "order"
+              ]
+            },
+            "description": "- **Mã API:** API-LIVE-07\n- **SRS (FR / BR):** FR-LIVE-02 · BR-11, BR-14, BR-16, BR-19, BR-54\n- **Quyền:** Authenticated (JWT tại Gateway)\n- **Profile & ENV:** Mặc định / livestream · ENV-03, ENV-01\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Chờ Bước 15 · Theo dõi Q01 (Gateway báo đặt hàng thành công trong khi Spring thêm vào giỏ)\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": 1,\n  \"quantity\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 - Facebook",
+      "item": [
+        {
+          "name": "API-FB-01 - GET /api/seller/facebook/oauth-url",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-FB-01 (FR-FB-01 · BR-55).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{sellerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/seller/facebook/oauth-url?redirectUri=http://localhost:3001/seller/facebook/callback",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "seller",
+                "facebook",
+                "oauth-url"
+              ],
+              "query": [
+                {
+                  "key": "redirectUri",
+                  "value": "http://localhost:3001/seller/facebook/callback",
+                  "disabled": false
+                }
+              ]
+            },
+            "description": "- **Mã API:** API-FB-01\n- **SRS (FR / BR):** FR-FB-01 · BR-55\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-11\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Chờ Bước 15 · Test local thiếu FACEBOOK_APP_ID và đánh giá OAuth riêng (D4.3)\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+          }
+        },
+        {
+          "name": "API-FB-02 - POST /api/seller/facebook/oauth/callback",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-FB-02 (FR-FB-01 · BR-55).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{sellerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/seller/facebook/oauth/callback?code=test-oauth-code&redirectUri=http://localhost:3001/seller/facebook/callback",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "seller",
+                "facebook",
+                "oauth",
+                "callback"
+              ],
+              "query": [
+                {
+                  "key": "code",
+                  "value": "test-oauth-code",
+                  "disabled": false
+                },
+                {
+                  "key": "redirectUri",
+                  "value": "http://localhost:3001/seller/facebook/callback",
+                  "disabled": false
+                }
+              ]
+            },
+            "description": "- **Mã API:** API-FB-02\n- **SRS (FR / BR):** FR-FB-01 · BR-55\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-11\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Chờ Bước 15 (D4.3)\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+          }
+        },
+        {
+          "name": "API-FB-03 - GET /api/seller/facebook/pages",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-FB-03 (FR-FB-01 · BR-55).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{sellerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/seller/facebook/pages",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "seller",
+                "facebook",
+                "pages"
+              ]
+            },
+            "description": "- **Mã API:** API-FB-03\n- **SRS (FR / BR):** FR-FB-01 · BR-55\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-11\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Chờ Bước 15 (D4.3)\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+          }
+        },
+        {
+          "name": "API-FB-04 - GET /api/seller/facebook/check-connected",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-FB-04 (FR-FB-01 · BR-55).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{sellerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/seller/facebook/check-connected",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "seller",
+                "facebook",
+                "check-connected"
+              ]
+            },
+            "description": "- **Mã API:** API-FB-04\n- **SRS (FR / BR):** FR-FB-01 · BR-55\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-11\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Chờ Bước 15 (D4.3)\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+          }
+        },
+        {
+          "name": "API-FB-05 - POST /api/seller/facebook/publish/product/{productId}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-FB-05 (FR-FB-01 · BR-55).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{sellerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/seller/facebook/publish/product/{{productId}}?pageId={{facebookPageId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "seller",
+                "facebook",
+                "publish",
+                "product",
+                "{{productId}}"
+              ],
+              "query": [
+                {
+                  "key": "pageId",
+                  "value": "{{facebookPageId}}",
+                  "disabled": false
+                },
+                {
+                  "key": "message",
+                  "value": "Test publish M2",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "- **Mã API:** API-FB-05\n- **SRS (FR / BR):** FR-FB-01 · BR-55\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-11\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Chờ Bước 15 (D4.3 — không đăng công khai)\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+          }
+        },
+        {
+          "name": "API-FB-06 - POST /api/user/products/publish-with-facebook",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-FB-06 (FR-FB-01, FR-PROD-02 · BR-08, BR-15, BR-55).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{sellerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/user/products/publish-with-facebook?pageId={{facebookPageId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "user",
+                "products",
+                "publish-with-facebook"
+              ],
+              "query": [
+                {
+                  "key": "pageId",
+                  "value": "{{facebookPageId}}",
+                  "disabled": false
+                },
+                {
+                  "key": "message",
+                  "value": "Test publish M2",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "- **Mã API:** API-FB-06\n- **SRS (FR / BR):** FR-FB-01, FR-PROD-02 · BR-08, BR-15, BR-55\n- **Quyền:** USER/ADMIN tại SecurityConfig + kiểm tra SELLER/ADMIN trong controller\n- **Profile & ENV:** Mặc định · ENV-01, ENV-05, ENV-11\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Chờ Bước 15 (D4.3 — dự kiến HTTP 207 khi lưu SP được nhưng đăng FB lỗi)\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "products",
+                  "value": "{\n  \"productName\": \"San pham test M2\",\n  \"price\": 50000,\n  \"quantity\": 10,\n  \"unitWeightGrams\": 500,\n  \"totalStockWeightKg\": 5.0,\n  \"shelfLifeDays\": 7,\n  \"categoryId\": 1,\n  \"description\": \"Mo ta san pham test M2\",\n  \"batchId\": \"{{batchId}}\",\n  \"origin\": \"Da Nang\"\n}",
+                  "type": "text",
+                  "disabled": false,
+                  "contentType": "application/json"
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": [],
+                  "disabled": false
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 - AI & Semantic Search",
+      "item": [
+        {
+          "name": "API-AI-01 - POST /api/search/embed-product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-AI-01 (FR-AI-02 · BR-10, BR-55).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/search/embed-product",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "search",
+                "embed-product"
+              ]
+            },
+            "description": "- **Mã API:** API-AI-01\n- **SRS (FR / BR):** FR-AI-02 · BR-10, BR-55\n- **Quyền:** Public (qua Gateway proxy)\n- **Profile & ENV:** ai · ENV-14\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Chờ Bước 15 (D4.2a: FastAPI + Qdrant v1.12.6, thử không cần MinIO)\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"product_id\": 1,\n  \"product_name\": \"Xoai cat hoa loc\",\n  \"description\": \"Xoai chin cay ngot thanh\",\n  \"category\": \"Trai cay\",\n  \"price\": 65000,\n  \"image\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "API-AI-02 - POST /api/search/embed-bulk",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-AI-02 (FR-AI-02 · BR-10, BR-55).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/search/embed-bulk",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "search",
+                "embed-bulk"
+              ]
+            },
+            "description": "- **Mã API:** API-AI-02\n- **SRS (FR / BR):** FR-AI-02 · BR-10, BR-55\n- **Quyền:** Public (qua Gateway proxy)\n- **Profile & ENV:** ai · ENV-14\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Chờ Bước 15 (nạp 12 SP mẫu sang Qdrant)\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"products\": [\n    {\n      \"product_id\": 1,\n      \"product_name\": \"Xoai cat hoa loc\",\n      \"description\": \"Xoai chin cay ngot thanh\",\n      \"category\": \"Trai cay\",\n      \"price\": 65000,\n      \"image\": null\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "API-AI-03 - GET /api/search/semantic",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-AI-03 (FR-AI-02 · BR-10, BR-55).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/search/semantic?q=trai cay giai nhiet",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "search",
+                "semantic"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "trai cay giai nhiet",
+                  "disabled": false
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "disabled": true
+                },
+                {
+                  "key": "category",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "- **Mã API:** API-AI-03\n- **SRS (FR / BR):** FR-AI-02 · BR-10, BR-55\n- **Quyền:** Public (qua Gateway proxy)\n- **Profile & ENV:** ai · ENV-14\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Chờ Bước 15\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+          }
+        },
+        {
+          "name": "API-AI-04 - DELETE /api/search/product/{product_id}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-AI-04 (FR-AI-02 · BR-55).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/search/product/{{productId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "search",
+                "product",
+                "{{productId}}"
+              ]
+            },
+            "description": "- **Mã API:** API-AI-04\n- **SRS (FR / BR):** FR-AI-02 · BR-55\n- **Quyền:** Public (qua Gateway proxy)\n- **Profile & ENV:** ai · ENV-14\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Chờ Bước 15\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+          }
+        },
+        {
+          "name": "API-AI-05 - POST /api/chatbot/message",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-AI-05 (FR-AI-02 · BR-55).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/chatbot/message",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "chatbot",
+                "message"
+              ]
+            },
+            "description": "- **Mã API:** API-AI-05\n- **SRS (FR / BR):** FR-AI-02 · BR-55\n- **Quyền:** Public (qua Gateway proxy)\n- **Profile & ENV:** ai · ENV-10, ENV-14\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Chờ Bước 15 (D4.2b: kiểm tra input 422 và thử Groq Free)\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Lam the nao de dang ban san pham?\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "API-AI-06 - POST /api/ai/generate-post",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-AI-06 (FR-AI-01 · BR-55).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ai/generate-post",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ai",
+                "generate-post"
+              ]
+            },
+            "description": "- **Mã API:** API-AI-06\n- **SRS (FR / BR):** FR-AI-01 · BR-55\n- **Quyền:** Public (qua Gateway proxy)\n- **Profile & ENV:** ai · ENV-10, ENV-14\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Chờ Bước 15 (D4.2c: thử OpenRouter Free, dự phòng mẫu khi thiếu Cerebras)\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "images",
+                  "type": "file",
+                  "src": [],
+                  "disabled": false
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
