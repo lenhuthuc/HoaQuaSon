@@ -5,6 +5,9 @@
 .env.local
 .env.*.local
 
+# Local project notes
+/agent/
+
 # OS junk
 desktop.ini
 Thumbs.db
@@ -37,3 +40,11 @@ docker-compose.override.yml
 **/uploads/
 *.log
 build_tail.txt
+
+# ── Graphify knowledge graph ──
+graphify-out/
+
+# ── Testing local files ──
+testing/postman/environments/*.local.json
+testing/tmp/
+testing/logs/
