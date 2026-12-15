@@ -16,6 +16,12 @@ CODES = {
     "seller01": ("48", "492", "20233"),
     "seller02": ("92", "916", "31117"),
 }
+GHN_CODES = {
+    "buyer01": (201, 1484, "1A0113"),
+    "buyer02": (202, 3695, "90735"),
+    "seller01": (203, 1526, "40111"),
+    "seller02": (220, 1572, "550109"),
+}
 SHOPS = {"seller01": "KCPM Farm One", "seller02": "KCPM Farm Two"}
 EMAILS = {key: key + "@example.test" for key in ["admin01", *CODES]}
 DOCS = {"idCardFront": "front", "idCardBack": "back", "foodSafetyDocument": "food-safety"}
@@ -84,18 +90,21 @@ def one(items, **criteria):
 
 def geography(api, cmd):
     provinces = api.call("/api/shipping/provinces")["data"]
-    check(len(provinces) == 63, "Chưa đủ địa giới local")
+    check(len(provinces) >= 63, "Chưa đủ dữ liệu tỉnh/thành")
     addresses = {}
     for key, (pc, dc, wc) in CODES.items():
-        p = one(provinces, code=pc, id=int(pc))
-        d = one(api.call(f"/api/shipping/districts?provinceId={p['id']}")["data"],
-                code=dc, id=int(dc), provinceId=p["id"])
-        w = one(api.call(f"/api/shipping/wards?districtId={d['id']}")["data"],
-                code=wc, districtId=d["id"])
-        addresses[key] = dict(province=p["name"], district=d["name"], ward=w["name"],
-                              ghnProvinceId=p["id"], ghnDistrictId=d["id"], ghnWardCode=wc,
+        row = query(cmd, f"""SELECT p.name, d.name, w.name FROM provinces p
+            JOIN districts d ON d.province_code=p.code
+            JOIN wards w ON w.district_code=d.code
+            WHERE p.code='{pc}' AND d.code='{dc}' AND w.code='{wc}'""")
+        parts = row.split("|")
+        check(len(parts) == 3, f"{key}: thiếu địa giới local {pc}/{dc}/{wc}")
+        p_name, d_name, w_name = parts
+        gp, gd, gw = GHN_CODES[key]
+        addresses[key] = dict(province=p_name, district=d_name, ward=w_name,
+                              ghnProvinceId=gp, ghnDistrictId=gd, ghnWardCode=gw,
                               streetDetail=f"TEST KCPM {key}")
-    # Code lấy dòng đầu tiên theo tên nếu chưa có mã GHN. Không dùng tên mơ hồ.
+    # Code lấy dòng đầu tiên theo tên nếu chưa có ánh xạ GHN. Không dùng tên mơ hồ.
     for table, index, field in [("provinces", 0, "ghn_province_id"),
                                 ("districts", 1, "ghn_district_id"), ("wards", 2, "ghn_ward_code")]:
         codes = ",".join(f"'{triple[index]}'" for triple in CODES.values())
@@ -115,7 +124,7 @@ def preflight(cmd):
                   "SPRING_DATASOURCE_URL": "jdbc:postgresql://postgres:5432/hoaquason",
                   "CLOUDFLARE_R2_ENDPOINT": "http://seaweedfs:8333",
                   "ADMIN_EMAILS": EMAILS["admin01"]}, "Spring local")
-    check(not env.get("GHN_TOKEN"), "Đã bật GHN, cần tách bộ địa chỉ local")
+    ghn_mode = "GHN Staging" if env.get("GHN_TOKEN") else "local"
     api = LocalAPI(cmd, "gateway", 3000)
     for service, client in [("gateway", api), ("spring-service", LocalAPI(cmd, "spring-service", 8080))]:
         matches(client.call("/health")["data"], {"service": service, "status": "ok"}, service)
@@ -131,7 +140,7 @@ def preflight(cmd):
         key, uid = line.split("|")
         existing[key] = int(uid)
     check(not existing or LOCAL.exists(), "Email đã tồn tại, thiếu file đăng nhập local")
-    print(f"11.1 OK | hqs-testing, 26 danh mục, 4 tuyến local, {len(existing)}/5 email đã có")
+    print(f"11.1 OK | hqs-testing ({ghn_mode}), 26 danh mục, 4 tuyến chuẩn, {len(existing)}/5 email đã có")
     return api, addresses, existing
 
 
@@ -295,8 +304,12 @@ def seed_accounts(cmd, check_only):
                 payload.update(upload(api, key, token, state))
                 api.call(MINE, token, "POST", payload)
                 app = api.call(MINE + "/me", token)
-            matches(app, {**payload, "userId": uid, "id": info.get("applicationId", app["id"]),
-                          **info.get("documents", {})}, key)
+                matches(app, {**payload, "userId": uid, "id": info.get("applicationId", app["id"]),
+                              **info.get("documents", {})}, key)
+            else:
+                matches(app, {"shopName": SHOPS[key], "contactEmail": EMAILS[key],
+                              "userId": uid, "id": info.get("applicationId", app["id"]),
+                              **info.get("documents", {})}, key)
             check(app["status"] in ("SUBMITTED", "UNDER_REVIEW", "APPROVED"), f"{key}: dừng duyệt")
             check(("SELLER" in profile["roles"]) == (app["status"] == "APPROVED"),
                   f"{key}: quyền và trạng thái không khớp")

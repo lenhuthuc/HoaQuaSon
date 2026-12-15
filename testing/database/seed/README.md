@@ -2,13 +2,13 @@
 
 ## Phạm vi hiện tại 11.1–11.7
 
-Chạy từ thư mục gốc sau khi 7 dịch vụ `hqs-testing` sẵn sàng và đã hoàn tất `post-init`. Dùng cấu hình local mặc định, `ADMIN_EMAILS=admin01@example.test`, Mailpit, SeaweedFS và để trống `GHN_TOKEN`.
+Chạy từ thư mục gốc sau khi 7 dịch vụ `hqs-testing` sẵn sàng và đã hoàn tất `post-init`. Dùng cấu hình local mặc định, `ADMIN_EMAILS=admin01@example.test`, Mailpit và SeaweedFS (chạy được cả khi để trống `GHN_TOKEN` lẫn khi đã bật GHN Staging).
 
-1. `python testing/scripts/hqs.py seed --check-only` kiểm tra môi trường và 4 tuyến địa giới local, chưa tạo tài khoản.
+1. `python testing/scripts/hqs.py seed --check-only` kiểm tra môi trường và 4 tuyến địa giới chuẩn, chưa tạo tài khoản.
 2. `python testing/scripts/hqs.py seed` tạo 1 Admin, 2 Buyer, 2 ứng viên bán hàng, 4 địa chỉ và duyệt 2 hồ sơ cá nhân. Mỗi hồ sơ có 3 PDF chỉ chứa nhãn TEST. Sau đó mỗi shop tạo 4 lô, 6 sản phẩm có ảnh và 2 voucher. Script đối chiếu dữ liệu mẫu rồi dừng trước khi áp mã hay tạo đơn. Chưa hỗ trợ `--with-ai`.
 3. Dùng `testing/postman/collections/00-auth-and-smoke.postman_collection.json` với **environment riêng trên máy** `testing/postman/environments/hqs-testing.seed.local.json`. Chạy riêng thư mục `00 - Auth`. Thư mục smoke sẽ tạo tài khoản khác nếu chạy toàn bộ. Ba request đăng nhập dùng admin01, buyer01 và seller01. Để thử tài khoản thứ hai, dùng các biến `buyer02Email`, `buyer02Password` hoặc `seller02Email`, `seller02Password` khi tạo request riêng.
 
-Mật khẩu được tạo ngẫu nhiên trên từng máy. Giữ file local và `testing/tmp/seed-accounts.json` trên máy, không commit, chia sẻ hay tải lên dịch vụ bên ngoài. File example để trống mật khẩu. Địa chỉ lấy từ API local, kể cả trường có tên `ghn*`. Kiểm tra GHN Staging bằng dữ liệu riêng.
+Mật khẩu được tạo ngẫu nhiên trên từng máy. Giữ file local và `testing/tmp/seed-accounts.json` trên máy, không commit, chia sẻ hay tải lên dịch vụ bên ngoài. File example để trống mật khẩu. Tên địa chỉ khớp duy nhất trong bảng địa giới local (`Hà Nội / Ba Đình / Trúc Bạch`, `TP.HCM / Thủ Đức / Linh Xuân`, `Đà Nẵng / Hải Châu / Thạch Thang`, `Cần Thơ / Ninh Kiều / Cái Khế`), đồng thời các trường `ghnProvinceId / ghnDistrictId / ghnWardCode` dùng **mã GHN Staging tương ứng** (`201/1484/1A0113`, `202/3695/90735`, `203/1526/40111`, `220/1572/550109`) để bộ dữ liệu mẫu chạy đồng nhất trên cả máy không bật `GHN_TOKEN` và máy bật GHN Staging. Ca kiểm tra lỗi `RISK-02` (gửi nhầm mã local vào trường `ghn*`) được thực hiện riêng ở M2 bằng tài khoản/dữ liệu thử phụ.
 
 Chạy lại sau khi kiểm tra nguyên nhân gián đoạn. Script đọc lại tài khoản và hồ sơ, tiếp tục từ SUBMITTED hoặc UNDER_REVIEW, chỉ kiểm tra lại APPROVED. Nếu thiếu thông tin đăng nhập cũ, hồ sơ không khớp hoặc cờ `uploadPending` còn bật, kiểm tra dữ liệu và tệp đã ghi trước khi tiếp tục. Không tự reset hay nộp lại. Dữ liệu ghi qua API, SQL chỉ đọc để đối chiếu. Kết quả seed không thay thế kiểm thử bằng Postman.
 
