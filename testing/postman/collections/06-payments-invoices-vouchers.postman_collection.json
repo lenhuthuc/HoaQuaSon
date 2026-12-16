@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "hqs-06-payments-invoices-vouchers",
     "name": "Hoa Qua Son - 06 Payments, Invoices & Vouchers (3.6)",
-    "description": "Nhóm 3.6: Thanh toán (VNPay/MoMo/methods), hóa đơn và mã giảm giá/voucher (14 endpoint).\n\n- Trạng thái M1 (Bước 13): Khung skeleton (14 endpoint, 1 request/endpoint, toàn bộ Not Run).\n- Điều kiện môi trường: Mặc định (7 container). Thanh toán VNPay/MoMo chờ Bước 14; M2 dùng voucher mới cho các ca tiêu lượt.\n- Việc của thành viên ở M2: viết `pm.test(...)`, điền biến ID, tạo dữ liệu thử phụ cho ca sửa/xóa, và nhân bản request để test đủ happy path / negative / phân quyền / RISK.",
+    "description": "TV4 · Hải · 14 API\n\nDùng đơn, hóa đơn và voucher thử riêng. Phân biệt callback mô phỏng với kết quả VNPay Sandbox hoặc MoMo Test.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -57,7 +57,7 @@
             }
           ]
         },
-        "description": "- **Mã API:** API-PAY-01\n- **SRS (FR / BR):** FR-PAY-01 · BR-25, BR-27\n- **Quyền:** Authenticated (JWT — qua .anyRequest().authenticated())\n- **Profile & ENV:** Mặc định · ENV-08\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Chờ Bước 14 (VNPay local / Sandbox)\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+        "description": "- **Mã API:** API-PAY-01\n- **SRS (FR / BR):** FR-PAY-01 · BR-25, BR-27\n- **Quyền:** Authenticated (JWT — qua .anyRequest().authenticated())\n- **Profile & ENV:** Mặc định · ENV-08\n- **Lưu ý:** Tách kết quả tạo URL local và giao dịch VNPay Sandbox.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
       }
     },
     {
@@ -111,7 +111,7 @@
             }
           ]
         },
-        "description": "- **Mã API:** API-PAY-02\n- **SRS (FR / BR):** FR-PAY-01 · BR-25, BR-27\n- **Quyền:** Authenticated (JWT — qua .anyRequest().authenticated())\n- **Profile & ENV:** Mặc định · ENV-09\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Chờ Bước 14 (MoMo Test / xem xét WireMock)\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+        "description": "- **Mã API:** API-PAY-02\n- **SRS (FR / BR):** FR-PAY-01 · BR-25, BR-27\n- **Quyền:** Authenticated (JWT — qua .anyRequest().authenticated())\n- **Profile & ENV:** Mặc định · ENV-09\n- **Lưu ý:** Tách kết quả tạo URL local và giao dịch MoMo Test.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
       }
     },
     {
@@ -155,7 +155,7 @@
             }
           ]
         },
-        "description": "- **Mã API:** API-PAY-03\n- **SRS (FR / BR):** FR-PAY-01 · BR-25\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-01\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Sẵn sàng giao M2 · Lưu ý 10_testing_init_fixes đã seed 1=COD, 2=VNPAY, 3=MOMO\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+        "description": "- **Mã API:** API-PAY-03\n- **SRS (FR / BR):** FR-PAY-01 · BR-25\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-01\n- **Lưu ý:** Lưu ý 10_testing_init_fixes đã seed 1=COD, 2=VNPAY, 3=MOMO\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
       }
     },
     {
@@ -215,7 +215,7 @@
             }
           ]
         },
-        "description": "- **Mã API:** API-PAY-04\n- **SRS (FR / BR):** FR-PAY-02 · BR-26\n- **Quyền:** Public (permitAll trong SecurityConfig)\n- **Profile & ENV:** Mặc định · ENV-08\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Chờ Bước 14 (mô phỏng Postman bằng khóa thử local)\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+        "description": "- **Mã API:** API-PAY-04\n- **SRS (FR / BR):** FR-PAY-02 · BR-26\n- **Quyền:** Public (permitAll trong SecurityConfig)\n- **Profile & ENV:** Mặc định · ENV-08\n- **Lưu ý:** Ghi rõ khi mô phỏng IPN với khóa thử local.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
       }
     },
     {
@@ -275,7 +275,7 @@
             }
           ]
         },
-        "description": "- **Mã API:** API-PAY-05\n- **SRS (FR / BR):** FR-PAY-02 · BR-26\n- **Quyền:** Public (permitAll trong SecurityConfig)\n- **Profile & ENV:** Mặc định · ENV-08\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Chờ Bước 14 (tắt tự follow redirect khi kiểm tra bằng Postman)\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+        "description": "- **Mã API:** API-PAY-05\n- **SRS (FR / BR):** FR-PAY-02 · BR-26\n- **Quyền:** Public (permitAll trong SecurityConfig)\n- **Profile & ENV:** Mặc định · ENV-08\n- **Lưu ý:** Tắt tự chuyển hướng để kiểm tra phản hồi ban đầu.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
       }
     },
     {
@@ -325,7 +325,7 @@
             }
           ]
         },
-        "description": "- **Mã API:** API-PAY-06\n- **SRS (FR / BR):** FR-PAY-02 · BR-26\n- **Quyền:** Authenticated (CẢNH BÁO: không có permitAll cho /momo/** trong SecurityConfig)\n- **Profile & ENV:** Mặc định · ENV-09\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Chờ Bước 14 · Cần kiểm chứng lỗi 401 nếu gọi không kèm JWT\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan.\n- Lưu ý đặc biệt: kiểm tra cả trường hợp không gửi JWT (dự kiến HTTP 401 do thiếu `permitAll()` trong `SecurityConfig`) và có JWT."
+        "description": "- **Mã API:** API-PAY-06\n- **SRS (FR / BR):** FR-PAY-02 · BR-26\n- **Quyền:** Authenticated (CẢNH BÁO: không có permitAll cho /momo/** trong SecurityConfig)\n- **Profile & ENV:** Mặc định · ENV-09\n- **Lưu ý:** Đối chiếu quyền truy cập khi thiếu JWT.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
       }
     },
     {
@@ -363,7 +363,7 @@
             "notify"
           ]
         },
-        "description": "- **Mã API:** API-PAY-07\n- **SRS (FR / BR):** FR-PAY-02 · BR-26\n- **Quyền:** Authenticated (CẢNH BÁO: không có permitAll cho /momo/** trong SecurityConfig)\n- **Profile & ENV:** Mặc định · ENV-09\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Chờ Bước 14 · Mô phỏng IPN bằng Postman và kiểm tra 401/resultCode\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan.\n- Lưu ý đặc biệt: kiểm tra cả trường hợp không gửi JWT (dự kiến HTTP 401 do thiếu `permitAll()` trong `SecurityConfig`) và có JWT.",
+        "description": "- **Mã API:** API-PAY-07\n- **SRS (FR / BR):** FR-PAY-02 · BR-26\n- **Quyền:** Authenticated (CẢNH BÁO: không có permitAll cho /momo/** trong SecurityConfig)\n- **Profile & ENV:** Mặc định · ENV-09\n- **Lưu ý:** Kiểm tra HTTP status và resultCode khi nhận thông báo mô phỏng.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng.",
         "body": {
           "mode": "raw",
           "raw": "{\n  \"partnerCode\": \"MOMO_TEST\",\n  \"orderId\": \"{{orderId}}\",\n  \"requestId\": \"req-{{orderId}}\",\n  \"amount\": 100000,\n  \"orderInfo\": \"Test MoMo IPN\",\n  \"orderType\": \"momo_wallet\",\n  \"transId\": 123456789,\n  \"resultCode\": 0,\n  \"message\": \"Success\",\n  \"payType\": \"qr\",\n  \"responseTime\": 1734200000000,\n  \"extraData\": \"\",\n  \"signature\": \"<ky_hmac_local>\"\n}",
@@ -420,7 +420,7 @@
             }
           ]
         },
-        "description": "- **Mã API:** API-PAY-08\n- **SRS (FR / BR):** FR-INV-01 · BR-26, BR-28, BR-29\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-01\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Sẵn sàng giao M2 (cần orderId thử)\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+        "description": "- **Mã API:** API-PAY-08\n- **SRS (FR / BR):** FR-INV-01 · BR-26, BR-28, BR-29\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-01\n- **Lưu ý:** cần orderId thử\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
       }
     },
     {
@@ -457,7 +457,7 @@
             "{{invoiceId}}"
           ]
         },
-        "description": "- **Mã API:** API-PAY-09\n- **SRS (FR / BR):** FR-INV-01 · BR-28\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-01\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Sẵn sàng giao M2\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+        "description": "- **Mã API:** API-PAY-09\n- **SRS (FR / BR):** FR-INV-01 · BR-28\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-01\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
       }
     },
     {
@@ -489,7 +489,7 @@
             "available"
           ]
         },
-        "description": "- **Mã API:** API-PAY-10\n- **SRS (FR / BR):** FR-VOU-01 · BR-20, BR-21\n- **Quyền:** Public (permitAll)\n- **Profile & ENV:** Mặc định · ENV-01, ENV-12\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Sẵn sàng giao M2 (4 mã seed sẵn sàng đọc lại)\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+        "description": "- **Mã API:** API-PAY-10\n- **SRS (FR / BR):** FR-VOU-01 · BR-20, BR-21\n- **Quyền:** Public (permitAll)\n- **Profile & ENV:** Mặc định · ENV-01, ENV-12\n- **Lưu ý:** 4 mã seed sẵn sàng đọc lại\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
       }
     },
     {
@@ -533,7 +533,7 @@
             }
           ]
         },
-        "description": "- **Mã API:** API-PAY-11\n- **SRS (FR / BR):** FR-VOU-01, FR-VOU-02 · BR-20, BR-21, BR-22, BR-23\n- **Quyền:** Public (permitAll)\n- **Profile & ENV:** Mặc định · ENV-01, ENV-12\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Sẵn sàng giao M2 · Kiểm tra Q07, RISK-07, RISK-08\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+        "description": "- **Mã API:** API-PAY-11\n- **SRS (FR / BR):** FR-VOU-01, FR-VOU-02 · BR-20, BR-21, BR-22, BR-23\n- **Quyền:** Public (permitAll)\n- **Profile & ENV:** Mặc định · ENV-01, ENV-12\n- **Lưu ý:** Kiểm tra Q07, RISK-07, RISK-08\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
       }
     },
     {
@@ -573,7 +573,7 @@
             "vouchers"
           ]
         },
-        "description": "- **Mã API:** API-PAY-12\n- **SRS (FR / BR):** FR-VOU-01 · BR-20\n- **Quyền:** Authenticated (JWT — kiểm tra vai trò Seller trong service)\n- **Profile & ENV:** Mặc định · ENV-01\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Đã dùng ở seed 11.6 · M2 dùng mã riêng test RISK-08\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan.",
+        "description": "- **Mã API:** API-PAY-12\n- **SRS (FR / BR):** FR-VOU-01 · BR-20\n- **Quyền:** Authenticated (JWT — kiểm tra vai trò Seller trong service)\n- **Profile & ENV:** Mặc định · ENV-01\n- **Lưu ý:** Đã dùng ở seed 11.6 · M2 dùng mã riêng test RISK-08\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng.",
         "body": {
           "mode": "raw",
           "raw": "{\n  \"code\": \"M2TEST10\",\n  \"description\": \"Voucher test M2\",\n  \"discountType\": \"PERCENTAGE\",\n  \"discountValue\": 10,\n  \"minOrderAmount\": 100000,\n  \"maxDiscount\": 50000,\n  \"usageLimit\": 20,\n  \"startDate\": \"2026-12-15T00:00:00Z\",\n  \"endDate\": \"2027-03-15T23:59:59Z\"\n}",
@@ -619,7 +619,7 @@
             "my-vouchers"
           ]
         },
-        "description": "- **Mã API:** API-PAY-13\n- **SRS (FR / BR):** FR-VOU-01 · BR-20\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-01, ENV-12\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Đã đối chiếu ở seed 11.6 · Sẵn sàng giao M2\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+        "description": "- **Mã API:** API-PAY-13\n- **SRS (FR / BR):** FR-VOU-01 · BR-20\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-01, ENV-12\n- **Lưu ý:** Đã đối chiếu ở seed 11.6\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
       }
     },
     {
@@ -656,7 +656,7 @@
             "{{voucherId}}"
           ]
         },
-        "description": "- **Mã API:** API-PAY-14\n- **SRS (FR / BR):** FR-VOU-01 · BR-20\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-01\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Sẵn sàng giao M2 · Dùng voucher tạo riêng cho test xóa\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+        "description": "- **Mã API:** API-PAY-14\n- **SRS (FR / BR):** FR-VOU-01 · BR-20\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-01\n- **Lưu ý:** Dùng voucher tạo riêng cho test xóa\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
       }
     }
   ]

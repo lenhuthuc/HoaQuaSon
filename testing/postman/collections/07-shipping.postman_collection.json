@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "hqs-07-shipping",
     "name": "Hoa Qua Son - 07 Shipping (3.7)",
-    "description": "Nhóm 3.7: Địa giới hành chính (tỉnh/huyện/xã) và kiểm tra điều kiện vận chuyển (4 endpoint).\n\n- Trạng thái M1 (Bước 13): Khung skeleton (4 endpoint, 1 request/endpoint, toàn bộ Not Run).\n- Điều kiện môi trường: Mặc định (7 container). API-SHIP-04 và đối chiếu mã GHN chờ Bước 14.\n- Việc của thành viên ở M2: viết `pm.test(...)`, điền biến ID, tạo dữ liệu thử phụ cho ca sửa/xóa, và nhân bản request để test đủ happy path / negative / phân quyền / RISK.",
+    "description": "TV4 · Hải · 4 API\n\nTra tỉnh, huyện, xã và phương thức vận chuyển. Dùng mã GHN Staging theo hướng dẫn dữ liệu mẫu.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -35,7 +35,7 @@
             "provinces"
           ]
         },
-        "description": "- **Mã API:** API-SHIP-01\n- **SRS (FR / BR):** FR-SHIP-01 · BR-06\n- **Quyền:** Public (permitAll)\n- **Profile & ENV:** Mặc định · ENV-01, ENV-07\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Đã smoke (SM-05, 63 tỉnh local) · Bước 14 kiểm chứng thêm với GHN Staging\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+        "description": "- **Mã API:** API-SHIP-01\n- **SRS (FR / BR):** FR-SHIP-01 · BR-06\n- **Quyền:** Public (permitAll)\n- **Profile & ENV:** Mặc định · ENV-01, ENV-07\n- **Lưu ý:** Phân biệt dữ liệu từ GHN Staging với dữ liệu địa giới dự phòng.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
       }
     },
     {
@@ -74,7 +74,7 @@
             }
           ]
         },
-        "description": "- **Mã API:** API-SHIP-02\n- **SRS (FR / BR):** FR-SHIP-01 · BR-06\n- **Quyền:** Public (permitAll)\n- **Profile & ENV:** Mặc định · ENV-01, ENV-07\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Đã dùng ở seed 11.1 (local) · Bước 14 đối chiếu GHN (RISK-02)\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+        "description": "- **Mã API:** API-SHIP-02\n- **SRS (FR / BR):** FR-SHIP-01 · BR-06\n- **Quyền:** Public (permitAll)\n- **Profile & ENV:** Mặc định · ENV-01, ENV-07\n- **Lưu ý:** Dùng mã tỉnh GHN tương ứng (RISK-02).\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
       }
     },
     {
@@ -113,7 +113,7 @@
             }
           ]
         },
-        "description": "- **Mã API:** API-SHIP-03\n- **SRS (FR / BR):** FR-SHIP-01 · BR-06\n- **Quyền:** Public (permitAll)\n- **Profile & ENV:** Mặc định · ENV-01, ENV-07\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Đã dùng ở seed 11.1 (local) · Bước 14 đối chiếu GHN (RISK-02)\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+        "description": "- **Mã API:** API-SHIP-03\n- **SRS (FR / BR):** FR-SHIP-01 · BR-06\n- **Quyền:** Public (permitAll)\n- **Profile & ENV:** Mặc định · ENV-01, ENV-07\n- **Lưu ý:** Dùng mã quận, huyện GHN tương ứng (RISK-02).\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
       }
     },
     {
@@ -162,7 +162,7 @@
             }
           ]
         },
-        "description": "- **Mã API:** API-SHIP-04\n- **SRS (FR / BR):** FR-SHIP-02 · BR-06, BR-19, BR-23\n- **Quyền:** Public (permitAll)\n- **Profile & ENV:** Mặc định · ENV-07\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Chờ Bước 14 (GHN Staging theo D3)\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+        "description": "- **Mã API:** API-SHIP-04\n- **SRS (FR / BR):** FR-SHIP-02 · BR-06, BR-19, BR-23\n- **Quyền:** Public (permitAll)\n- **Profile & ENV:** Mặc định · ENV-07\n- **Lưu ý:** Kiểm tra phương thức khả dụng và phí GHN Staging trước khi đặt đơn.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
       }
     }
   ]

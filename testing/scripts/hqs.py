@@ -103,7 +103,7 @@ def cmd_init_env(args: argparse.Namespace) -> int:
     ENV_LOCAL.write_text("\n".join(out_lines) + "\n", encoding="utf-8")
     print(f"Đã tạo {ENV_LOCAL.name} từ {ENV_EXAMPLE.name}.")
     print(f"Đã tự sinh {len(filled_keys)} khóa local: {', '.join(filled_keys)}")
-    print("Các khóa tích hợp ngoài (GHN, AI, Facebook App) được giữ trống theo cấu hình nhóm.")
+    print("GHN, AI và Facebook dùng cấu hình từ file mẫu. Các khóa thanh toán tự sinh chỉ dùng để thử local.")
     return 0
 
 

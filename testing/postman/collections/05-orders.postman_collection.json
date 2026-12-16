@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "hqs-05-orders",
     "name": "Hoa Qua Son - 05 Orders (3.5)",
-    "description": "Nhóm 3.5: Xem trước đơn hàng, đặt hàng, hủy, chuyển trạng thái và quản lý đơn của người bán (11 endpoint).\n\n- Trạng thái M1 (Bước 13): Khung skeleton (11 endpoint, 1 request/endpoint, toàn bộ Not Run).\n- Điều kiện môi trường: Mặc định (7 container). Preview/Create đơn hàng phụ thuộc kết quả Bước 14 (GHN Staging / thanh toán).\n- Việc của thành viên ở M2: viết `pm.test(...)`, điền biến ID, tạo dữ liệu thử phụ cho ca sửa/xóa, và nhân bản request để test đủ happy path / negative / phân quyền / RISK.",
+    "description": "TV4 · Hải · 11 API\n\nDùng địa chỉ GHN hợp lệ. So sánh đặt từ giỏ với mua ngay, mã đơn khi tạo và khi đọc lại (OBS-001).",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -67,7 +67,7 @@
             }
           ]
         },
-        "description": "- **Mã API:** API-ORD-01\n- **SRS (FR / BR):** FR-ORD-01 · BR-17, BR-19, BR-22, BR-23\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-07\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Chờ Bước 14 (GHN Staging / phí ship) · Xem RISK-02, RISK-07\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+        "description": "- **Mã API:** API-ORD-01\n- **SRS (FR / BR):** FR-ORD-01 · BR-17, BR-19, BR-22, BR-23\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-07\n- **Lưu ý:** Kiểm tra giỏ, địa chỉ GHN và ngưỡng voucher (RISK-02, RISK-07).\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
       }
     },
     {
@@ -142,7 +142,7 @@
             }
           ]
         },
-        "description": "- **Mã API:** API-ORD-02\n- **SRS (FR / BR):** FR-ORD-01 · BR-17, BR-19, BR-22, BR-23\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-07\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Chờ Bước 14 (GHN Staging / phí ship) · Xem RISK-02, RISK-07\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+        "description": "- **Mã API:** API-ORD-02\n- **SRS (FR / BR):** FR-ORD-01 · BR-17, BR-19, BR-22, BR-23\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-07\n- **Lưu ý:** Dùng sản phẩm còn hàng và mã địa chỉ GHN (RISK-02, RISK-07).\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
       }
     },
     {
@@ -216,7 +216,7 @@
             }
           ]
         },
-        "description": "- **Mã API:** API-ORD-03\n- **SRS (FR / BR):** FR-ORD-02, FR-ORD-03 · BR-11, BR-14, BR-16..24\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-07, ENV-08, ENV-09\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Chờ Bước 14 (GHN + COD/VNPay/MoMo) · M2 dùng voucher riêng (RISK-07, RISK-08)\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+        "description": "- **Mã API:** API-ORD-03\n- **SRS (FR / BR):** FR-ORD-02, FR-ORD-03 · BR-11, BR-14, BR-16..24\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-07, ENV-08, ENV-09\n- **Lưu ý:** Thử COD với GHN Staging. Dùng voucher riêng để kiểm tra RISK-07 và RISK-08.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
       }
     },
     {
@@ -301,7 +301,7 @@
             }
           ]
         },
-        "description": "- **Mã API:** API-ORD-04\n- **SRS (FR / BR):** FR-ORD-02, FR-ORD-03 · BR-11, BR-14, BR-16..24\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-07, ENV-08, ENV-09\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Chờ Bước 14 (GHN + COD/VNPay/MoMo)\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+        "description": "- **Mã API:** API-ORD-04\n- **SRS (FR / BR):** FR-ORD-02, FR-ORD-03 · BR-11, BR-14, BR-16..24\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-07, ENV-08, ENV-09\n- **Lưu ý:** Thử COD với GHN Staging. Lưu orderId và orderNumber để đọc lại.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
       }
     },
     {
@@ -338,7 +338,7 @@
             "my-orders"
           ]
         },
-        "description": "- **Mã API:** API-ORD-05\n- **SRS (FR / BR):** FR-ORD-04 · BR-30, BR-34\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-01\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Sẵn sàng giao M2 (danh sách rỗng trước khi có đơn)\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+        "description": "- **Mã API:** API-ORD-05\n- **SRS (FR / BR):** FR-ORD-04 · BR-30, BR-34\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-01\n- **Lưu ý:** Dùng đúng Buyer đã tạo đơn.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
       }
     },
     {
@@ -375,7 +375,7 @@
             "{{orderId}}"
           ]
         },
-        "description": "- **Mã API:** API-ORD-06\n- **SRS (FR / BR):** FR-ORD-04 · BR-11, BR-30, BR-34\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-01\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Sẵn sàng giao M2 (cần đơn mẫu từ checkout hoặc seed ngoại lệ)\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+        "description": "- **Mã API:** API-ORD-06\n- **SRS (FR / BR):** FR-ORD-04 · BR-11, BR-30, BR-34\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-01\n- **Lưu ý:** Đối chiếu orderNumber với phản hồi tạo cùng đơn (OBS-001).\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
       }
     },
     {
@@ -413,7 +413,7 @@
             "retry-payment"
           ]
         },
-        "description": "- **Mã API:** API-ORD-07\n- **SRS (FR / BR):** FR-PAY-03 · BR-16, BR-27\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-08, ENV-09\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Chờ Bước 14 (cần đơn PENDING_PAYMENT còn hạn)\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+        "description": "- **Mã API:** API-ORD-07\n- **SRS (FR / BR):** FR-PAY-03 · BR-16, BR-27\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-08, ENV-09\n- **Lưu ý:** Cần đơn PENDING_PAYMENT còn hạn.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
       }
     },
     {
@@ -458,7 +458,7 @@
             }
           ]
         },
-        "description": "- **Mã API:** API-ORD-08\n- **SRS (FR / BR):** FR-ORD-05 · BR-31, BR-32, BR-33, BR-34, BR-37\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-01\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Sẵn sàng giao M2 (kiểm tra Q04: Buyer xác nhận FINISHED từ SHIPPED)\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+        "description": "- **Mã API:** API-ORD-08\n- **SRS (FR / BR):** FR-ORD-05 · BR-31, BR-32, BR-33, BR-34, BR-37\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-01\n- **Lưu ý:** kiểm tra Q04: Buyer xác nhận FINISHED từ SHIPPED\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
       }
     },
     {
@@ -495,7 +495,7 @@
             "{{orderId}}"
           ]
         },
-        "description": "- **Mã API:** API-ORD-09\n- **SRS (FR / BR):** FR-ORD-05 · BR-16, BR-31, BR-33\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-01\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Sẵn sàng giao M2 (kiểm tra hủy đơn theo trạng thái)\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+        "description": "- **Mã API:** API-ORD-09\n- **SRS (FR / BR):** FR-ORD-05 · BR-16, BR-31, BR-33\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-01\n- **Lưu ý:** kiểm tra hủy đơn theo trạng thái\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
       }
     },
     {
@@ -532,7 +532,7 @@
             "orders"
           ]
         },
-        "description": "- **Mã API:** API-ORD-10\n- **SRS (FR / BR):** FR-ORD-04 · BR-30, BR-34\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-01\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Sẵn sàng giao M2\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+        "description": "- **Mã API:** API-ORD-10\n- **SRS (FR / BR):** FR-ORD-04 · BR-30, BR-34\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-01\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
       }
     },
     {
@@ -578,7 +578,7 @@
             }
           ]
         },
-        "description": "- **Mã API:** API-ORD-11\n- **SRS (FR / BR):** FR-ORD-04 · BR-32, BR-33, BR-34\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-01\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Sẵn sàng giao M2 · Đối chiếu Q04 (người bán không được tự xác nhận FINISHED)\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+        "description": "- **Mã API:** API-ORD-11\n- **SRS (FR / BR):** FR-ORD-04 · BR-32, BR-33, BR-34\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-01\n- **Lưu ý:** Đối chiếu Q04 (người bán không được tự xác nhận FINISHED)\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
       }
     }
   ]

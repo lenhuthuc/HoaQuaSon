@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "hqs-12-facebook",
     "name": "Hoa Qua Son - 12 Facebook (3.11-FB)",
-    "description": "Nhóm 3.11 (phần Facebook): Tích hợp OAuth & đăng sản phẩm lên Facebook Page (6 endpoint, tách từ 11-extensions cho TV2 để cân bằng tải với TV5 và giữ nguyên tắc 1 file = 1 người).\n\n- Trạng thái M1 (Bước 13): Khung skeleton (6 endpoint, 1 request/endpoint, 0 pm.test thực thi, toàn bộ Not Run).\n- Điều kiện môi trường: Mặc định (7 container). Có liên kết nghiệp vụ trực tiếp với 02-products-and-search (API-PROD-09).\n- Phân lớp M2:\n  + Lớp 1 (Bắt buộc — làm ngay): Kiểm tra đầu vào, phân quyền (401/403 SELLER/ADMIN), và phản hồi an toàn của hệ thống khi thiếu FACEBOOK_APP_ID / token (không crash 500; kiểm tra HTTP 207 ở API-FB-06).\n  + Lớp 2 (Mở rộng — chốt sau buổi học thứ 7): Chỉ thử Meta Test App / OAuth thật nếu giảng viên yêu cầu; nếu không, ghi nhận Blocked / Ngoài phạm vi tích hợp ngoài kèm bằng chứng cho báo cáo M3.\n- Việc của thành viên ở M2: viết pm.test(...), điền biến ID, tạo dữ liệu thử phụ cho ca sửa/xóa, và nhân bản request để test đủ happy path / negative / phân quyền / RISK.",
+    "description": "TV2 · Thơ · 6 API\n\nKiểm tra liên kết Page, OAuth và đăng sản phẩm với tài khoản thử. Phân biệt API-PROD-09 và API-FB-06. Không đăng công khai.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -48,7 +48,7 @@
             }
           ]
         },
-        "description": "- **Mã API:** API-FB-01\n- **SRS (FR / BR):** FR-FB-01 · BR-55\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-11\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Chờ Bước 15 · Test local thiếu FACEBOOK_APP_ID và đánh giá OAuth riêng (D4.3)\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+        "description": "- **Mã API:** API-FB-01\n- **SRS (FR / BR):** FR-FB-01 · BR-55\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-11\n- **Lưu ý:** Kiểm tra phản hồi khi thiếu cấu hình và ghi riêng OAuth thật.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
       }
     },
     {
@@ -99,7 +99,7 @@
             }
           ]
         },
-        "description": "- **Mã API:** API-FB-02\n- **SRS (FR / BR):** FR-FB-01 · BR-55\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-11\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Chờ Bước 15 (D4.3)\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+        "description": "- **Mã API:** API-FB-02\n- **SRS (FR / BR):** FR-FB-01 · BR-55\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-11\n- **Lưu ý:** Kiểm tra callback, dùng Meta Test App khi có yêu cầu.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
       }
     },
     {
@@ -137,7 +137,7 @@
             "pages"
           ]
         },
-        "description": "- **Mã API:** API-FB-03\n- **SRS (FR / BR):** FR-FB-01 · BR-55\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-11\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Chờ Bước 15 (D4.3)\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+        "description": "- **Mã API:** API-FB-03\n- **SRS (FR / BR):** FR-FB-01 · BR-55\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-11\n- **Lưu ý:** Dùng tài khoản thử và kiểm tra trạng thái liên kết.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
       }
     },
     {
@@ -175,7 +175,7 @@
             "check-connected"
           ]
         },
-        "description": "- **Mã API:** API-FB-04\n- **SRS (FR / BR):** FR-FB-01 · BR-55\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-11\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Chờ Bước 15 (D4.3)\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+        "description": "- **Mã API:** API-FB-04\n- **SRS (FR / BR):** FR-FB-01 · BR-55\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-11\n- **Lưu ý:** Đối chiếu trạng thái khi shop chưa liên kết Page.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
       }
     },
     {
@@ -227,7 +227,7 @@
             }
           ]
         },
-        "description": "- **Mã API:** API-FB-05\n- **SRS (FR / BR):** FR-FB-01 · BR-55\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-11\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Chờ Bước 15 (D4.3 — không đăng công khai)\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+        "description": "- **Mã API:** API-FB-05\n- **SRS (FR / BR):** FR-FB-01 · BR-55\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-11\n- **Lưu ý:** Dùng sản phẩm của shop thử. Không đăng công khai.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
       }
     },
     {
@@ -277,7 +277,7 @@
             }
           ]
         },
-        "description": "- **Mã API:** API-FB-06\n- **SRS (FR / BR):** FR-FB-01, FR-PROD-02 · BR-08, BR-15, BR-55\n- **Quyền:** USER/ADMIN tại SecurityConfig + kiểm tra SELLER/ADMIN trong controller\n- **Profile & ENV:** Mặc định · ENV-01, ENV-05, ENV-11\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Chờ Bước 15 (D4.3 — dự kiến HTTP 207 khi lưu SP được nhưng đăng FB lỗi)\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan.",
+        "description": "- **Mã API:** API-FB-06\n- **SRS (FR / BR):** FR-FB-01, FR-PROD-02 · BR-08, BR-15, BR-55\n- **Quyền:** USER/ADMIN tại SecurityConfig + kiểm tra SELLER/ADMIN trong controller\n- **Profile & ENV:** Mặc định · ENV-01, ENV-05, ENV-11\n- **Lưu ý:** Đối chiếu riêng việc lưu sản phẩm và đăng bài, kể cả khi nhận HTTP 207.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng.",
         "body": {
           "mode": "formdata",
           "formdata": [

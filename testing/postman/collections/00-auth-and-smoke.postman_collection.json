@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "hqs-00-auth-and-smoke",
     "name": "Hoa Qua Son - 00 Auth & Smoke (SM-01..SM-10)",
-    "description": "Collection nền dùng cho M1: thư mục 00 - Auth lấy nhanh token và thư mục 01 - Smoke Test (SM-01..SM-10).",
+    "description": "Chạy thư mục 01 - Smoke Test theo thứ tự khi kiểm tra môi trường. Chạy riêng 00 - Auth sau cùng để đặt lại token Admin, Buyer và Seller của bộ mẫu.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [

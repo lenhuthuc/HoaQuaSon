@@ -1,5 +1,7 @@
 # 🍊 Hoa Quả Sơn — Sàn Thương Mại Nông Sản Thông Minh
 
+> **Nhóm Kiểm chứng phần mềm (KCPM)** · Bắt đầu từ [Hướng dẫn chạy môi trường kiểm thử](testing/README.md), sau đó mở [Phân công và hướng dẫn Postman](testing/postman/README.md). Nhóm dùng `docker-compose.testing.yml` và `.env.testing.local`. Các phần Dev Local và Public Demo bên dưới dành cho dự án gốc. Khi làm bài, bạn có thể bỏ qua các phần này.
+
 Nền tảng thương mại điện tử nông sản Việt Nam thế hệ mới.
 
 ---

@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "hqs-01-auth-and-profile",
     "name": "Hoa Qua Son - 01 Auth & Profile (3.1)",
-    "description": "Nhóm 3.1: Tài khoản, đăng ký, đăng nhập, OTP và hồ sơ cá nhân (10 endpoint).\n\n- Trạng thái M1 (Bước 13): Khung skeleton (10 endpoint, 1 request/endpoint, toàn bộ Not Run).\n- Điều kiện môi trường: Mặc định (7 container). Dùng 00-auth-and-smoke để lấy token nhanh nếu cần.\n- Việc của thành viên ở M2: viết `pm.test(...)`, điền biến ID, tạo dữ liệu thử phụ cho ca sửa/xóa, và nhân bản request để test đủ happy path / negative / phân quyền / RISK.",
+    "description": "TV1 · Nhân (nhóm trưởng) · 10 API\n\nĐăng nhập, hồ sơ và OTP. Mở Mailpit tại http://localhost:8025. Dùng tài khoản riêng nếu thử đổi mật khẩu.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -41,7 +41,7 @@
             "register"
           ]
         },
-        "description": "- **Mã API:** API-AUTH-01\n- **SRS (FR / BR):** FR-AUTH-01 · BR-01, BR-02, BR-03\n- **Quyền:** Public\n- **Profile & ENV:** Mặc định · ENV-01\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Đã smoke (SM-07) · Sẵn sàng giao M2\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan.",
+        "description": "- **Mã API:** API-AUTH-01\n- **SRS (FR / BR):** FR-AUTH-01 · BR-01, BR-02, BR-03\n- **Quyền:** Public\n- **Profile & ENV:** Mặc định · ENV-01\n- **Lưu ý:** Đã smoke (SM-07)\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng.",
         "body": {
           "mode": "raw",
           "raw": "{\n  \"email\": \"{{testEmail}}\",\n  \"password\": \"{{testPassword}}\"\n}",
@@ -88,7 +88,7 @@
             "login"
           ]
         },
-        "description": "- **Mã API:** API-AUTH-02\n- **SRS (FR / BR):** FR-AUTH-02 · BR-04\n- **Quyền:** Public\n- **Profile & ENV:** Mặc định · ENV-01, ENV-03, ENV-04\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Đã smoke (SM-08, 00 - Auth) · Sẵn sàng giao M2\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan.",
+        "description": "- **Mã API:** API-AUTH-02\n- **SRS (FR / BR):** FR-AUTH-02 · BR-04\n- **Quyền:** Public\n- **Profile & ENV:** Mặc định · ENV-01, ENV-03, ENV-04\n- **Lưu ý:** Đã smoke (SM-08, 00 - Auth)\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng.",
         "body": {
           "mode": "raw",
           "raw": "{\n  \"email\": \"{{buyer01Email}}\",\n  \"password\": \"{{buyer01Password}}\"\n}",
@@ -130,7 +130,7 @@
             "logout"
           ]
         },
-        "description": "- **Mã API:** API-AUTH-03\n- **SRS (FR / BR):** FR-AUTH-02 · BR-04\n- **Quyền:** Public (Bearer nếu thu hồi token)\n- **Profile & ENV:** Mặc định · ENV-03, ENV-04\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Sẵn sàng giao M2 (kiểm tra cả có/không token)\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+        "description": "- **Mã API:** API-AUTH-03\n- **SRS (FR / BR):** FR-AUTH-02 · BR-04\n- **Quyền:** Public (Bearer nếu thu hồi token)\n- **Profile & ENV:** Mặc định · ENV-03, ENV-04\n- **Lưu ý:** kiểm tra cả có/không token\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
       }
     },
     {
@@ -167,7 +167,7 @@
             "refresh"
           ]
         },
-        "description": "- **Mã API:** API-AUTH-04\n- **SRS (FR / BR):** FR-AUTH-02 · BR-04\n- **Quyền:** USER / ADMIN (SecurityConfig chặn 401 nếu thiếu JWT)\n- **Profile & ENV:** Mặc định · ENV-03, ENV-04\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Sẵn sàng giao M2 · Lưu ý SecurityConfig yêu cầu JWT ở /api/user/**\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+        "description": "- **Mã API:** API-AUTH-04\n- **SRS (FR / BR):** FR-AUTH-02 · BR-04\n- **Quyền:** USER / ADMIN (SecurityConfig chặn 401 nếu thiếu JWT)\n- **Profile & ENV:** Mặc định · ENV-03, ENV-04\n- **Lưu ý:** Lưu ý SecurityConfig yêu cầu JWT ở /api/user/**\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
       }
     },
     {
@@ -207,7 +207,7 @@
             }
           ]
         },
-        "description": "- **Mã API:** API-AUTH-05\n- **SRS (FR / BR):** FR-AUTH-03 · BR-05\n- **Quyền:** Public\n- **Profile & ENV:** Mặc định · ENV-03, ENV-06\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Đã kiểm chứng Mailpit local (Bước 14 local) · Sẵn sàng giao M2\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+        "description": "- **Mã API:** API-AUTH-05\n- **SRS (FR / BR):** FR-AUTH-03 · BR-05\n- **Quyền:** Public\n- **Profile & ENV:** Mặc định · ENV-03, ENV-06\n- **Lưu ý:** Lấy OTP của tài khoản thử tại Mailpit.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
       }
     },
     {
@@ -252,7 +252,7 @@
             }
           ]
         },
-        "description": "- **Mã API:** API-AUTH-06\n- **SRS (FR / BR):** FR-AUTH-03 · BR-05\n- **Quyền:** Public\n- **Profile & ENV:** Mặc định · ENV-03, ENV-06\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Đã kiểm chứng Mailpit local (Bước 14 local) · Sẵn sàng giao M2\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+        "description": "- **Mã API:** API-AUTH-06\n- **SRS (FR / BR):** FR-AUTH-03 · BR-05\n- **Quyền:** Public\n- **Profile & ENV:** Mặc định · ENV-03, ENV-06\n- **Lưu ý:** Đối chiếu OTP và tài khoản nhận thư.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
       }
     },
     {
@@ -302,7 +302,7 @@
             }
           ]
         },
-        "description": "- **Mã API:** API-AUTH-07\n- **SRS (FR / BR):** FR-AUTH-03 · BR-02, BR-05\n- **Quyền:** Public\n- **Profile & ENV:** Mặc định · ENV-03, ENV-06\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Đã kiểm chứng Mailpit local (Bước 14 local) · Sẵn sàng giao M2\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+        "description": "- **Mã API:** API-AUTH-07\n- **SRS (FR / BR):** FR-AUTH-03 · BR-02, BR-05\n- **Quyền:** Public\n- **Profile & ENV:** Mặc định · ENV-03, ENV-06\n- **Lưu ý:** Dùng tài khoản phụ. Kiểm tra đăng nhập bằng mật khẩu mới.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
       }
     },
     {
@@ -339,7 +339,7 @@
             "profile"
           ]
         },
-        "description": "- **Mã API:** API-AUTH-08\n- **SRS (FR / BR):** FR-AUTH-04 · BR-06\n- **Quyền:** USER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-01, ENV-04\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Đã smoke (SM-09) · Sẵn sàng giao M2\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+        "description": "- **Mã API:** API-AUTH-08\n- **SRS (FR / BR):** FR-AUTH-04 · BR-06\n- **Quyền:** USER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-01, ENV-04\n- **Lưu ý:** Đã smoke (SM-09)\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
       }
     },
     {
@@ -381,7 +381,7 @@
             "{{userId}}"
           ]
         },
-        "description": "- **Mã API:** API-AUTH-09\n- **SRS (FR / BR):** FR-AUTH-04 · BR-06\n- **Quyền:** USER / ADMIN (kiểm tra chính chủ/Admin)\n- **Profile & ENV:** Mặc định · ENV-01, ENV-04\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Đã dùng ở seed 11.3 · M2 test RISK-01 (địa giới trùng tên)\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan.",
+        "description": "- **Mã API:** API-AUTH-09\n- **SRS (FR / BR):** FR-AUTH-04 · BR-06\n- **Quyền:** USER / ADMIN (kiểm tra chính chủ/Admin)\n- **Profile & ENV:** Mặc định · ENV-01, ENV-04\n- **Lưu ý:** Đã dùng ở seed 11.3 · M2 test RISK-01 (địa giới trùng tên)\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng.",
         "body": {
           "mode": "raw",
           "raw": "{\n  \"fullName\": \"KCPM Test User\",\n  \"phone\": \"0900000099\",\n  \"province\": \"Thành phố Hà Nội\",\n  \"district\": \"Quận Ba Đình\",\n  \"ward\": \"Phường Trúc Bạch\",\n  \"streetDetail\": \"123 Duong Thu\",\n  \"ghnProvinceId\": 1,\n  \"ghnDistrictId\": 1,\n  \"ghnWardCode\": \"00004\"\n}",
@@ -428,7 +428,7 @@
             "avatar"
           ]
         },
-        "description": "- **Mã API:** API-AUTH-10\n- **SRS (FR / BR):** FR-AUTH-04 · BR-06\n- **Quyền:** USER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-05\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Partially Ready (Bước 06): ghi S3/fallback đạt, vướng ISSUE-001 (đọc qua ST-05)\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan.",
+        "description": "- **Mã API:** API-AUTH-10\n- **SRS (FR / BR):** FR-AUTH-04 · BR-06\n- **Quyền:** USER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-05\n- **Lưu ý:** Đọc lại avatar qua đường dẫn từ hồ sơ. Nếu là đường dẫn tương đối, ghép với {{baseUrl}}.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng.",
         "body": {
           "mode": "formdata",
           "formdata": [

@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "hqs-09-shop-management",
     "name": "Hoa Qua Son - 09 Shop Management (3.9)",
-    "description": "Nhóm 3.9: Đăng ký mở shop, thiết lập cửa hàng và thống kê dashboard người bán (7 endpoint).\n\n- Trạng thái M1 (Bước 13): Khung skeleton (7 endpoint, 1 request/endpoint, toàn bộ Not Run).\n- Điều kiện môi trường: Mặc định (7 container). Dùng tài khoản mới chưa là Seller khi test nộp hồ sơ mới.\n- Việc của thành viên ở M2: viết `pm.test(...)`, điền biến ID, tạo dữ liệu thử phụ cho ca sửa/xóa, và nhân bản request để test đủ happy path / negative / phân quyền / RISK.",
+    "description": "TV2 · Thơ · 7 API\n\nDùng tài khoản mới cho ca nộp hồ sơ. Kiểm tra cài đặt, ảnh và thống kê bằng tài khoản người bán.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -41,7 +41,7 @@
             "documents"
           ]
         },
-        "description": "- **Mã API:** API-SHOP-01\n- **SRS (FR / BR):** FR-SHOP-01 · BR-41\n- **Quyền:** USER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-05\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Đã dùng ở seed 11.3 (SeaweedFS) · Sẵn sàng giao M2\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan.",
+        "description": "- **Mã API:** API-SHOP-01\n- **SRS (FR / BR):** FR-SHOP-01 · BR-41\n- **Quyền:** USER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-05\n- **Lưu ý:** Đã dùng ở seed 11.3 (SeaweedFS)\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng.",
         "body": {
           "mode": "formdata",
           "formdata": [
@@ -111,7 +111,7 @@
             "seller-applications"
           ]
         },
-        "description": "- **Mã API:** API-SHOP-02\n- **SRS (FR / BR):** FR-SHOP-01 · BR-06, BR-41, BR-42, BR-43\n- **Quyền:** USER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-01, ENV-06\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Đã dùng ở seed 11.3 · M2 tạo tài khoản mới test RISK-01, RISK-03\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan.",
+        "description": "- **Mã API:** API-SHOP-02\n- **SRS (FR / BR):** FR-SHOP-01 · BR-06, BR-41, BR-42, BR-43\n- **Quyền:** USER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-01, ENV-06\n- **Lưu ý:** Đã dùng ở seed 11.3 · M2 tạo tài khoản mới test RISK-01, RISK-03\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng.",
         "body": {
           "mode": "raw",
           "raw": "{\n  \"shopName\": \"KCPM Shop Test M2\",\n  \"contactEmail\": \"{{testEmail}}\",\n  \"contactPhone\": \"0900000088\",\n  \"pickupProvince\": \"Thành phố Đà Nẵng\",\n  \"pickupDistrict\": \"Quận Hải Châu\",\n  \"pickupWard\": \"Phường Thạch Thang\",\n  \"pickupGhnProvinceId\": 48,\n  \"pickupGhnDistrictId\": 492,\n  \"pickupGhnWardCode\": \"20233\",\n  \"pickupStreetDetail\": \"TEST KCPM M2\",\n  \"shippingProvider\": \"GHN\",\n  \"sellerType\": \"INDIVIDUAL\",\n  \"taxCode\": \"TEST-TAX-M2\",\n  \"foodSafetyDocumentType\": \"FOOD_SAFETY_COMMITMENT\",\n  \"foodSafetyDocumentUrl\": \"<url_tu_API-SHOP-01>\",\n  \"identityFullName\": \"KCPM Test Seller M2\",\n  \"identityNumber\": \"TEST-ID-M2\",\n  \"identityIssueDate\": \"2025-01-01\",\n  \"identityIssuePlace\": \"KCPM TEST\",\n  \"idCardFrontUrl\": \"<url_tu_API-SHOP-01>\",\n  \"idCardBackUrl\": \"<url_tu_API-SHOP-01>\",\n  \"agreedToTerms\": true\n}",
@@ -158,7 +158,7 @@
             "me"
           ]
         },
-        "description": "- **Mã API:** API-SHOP-03\n- **SRS (FR / BR):** FR-SHOP-01 · BR-41, BR-42\n- **Quyền:** USER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-01\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Đã dùng ở seed 11.3–11.4 · Sẵn sàng giao M2\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+        "description": "- **Mã API:** API-SHOP-03\n- **SRS (FR / BR):** FR-SHOP-01 · BR-41, BR-42\n- **Quyền:** USER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-01\n- **Lưu ý:** Đã dùng ở seed 11.3–11.4\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
       }
     },
     {
@@ -195,7 +195,7 @@
             "shop-settings"
           ]
         },
-        "description": "- **Mã API:** API-SHOP-04\n- **SRS (FR / BR):** FR-SHOP-02 · BR-06, BR-41\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-01\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Sẵn sàng giao M2\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+        "description": "- **Mã API:** API-SHOP-04\n- **SRS (FR / BR):** FR-SHOP-02 · BR-06, BR-41\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-01\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
       }
     },
     {
@@ -236,7 +236,7 @@
             "shop-settings"
           ]
         },
-        "description": "- **Mã API:** API-SHOP-05\n- **SRS (FR / BR):** FR-SHOP-02 · BR-06, BR-41\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-01\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Sẵn sàng giao M2\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan.",
+        "description": "- **Mã API:** API-SHOP-05\n- **SRS (FR / BR):** FR-SHOP-02 · BR-06, BR-41\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-01\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng.",
         "body": {
           "mode": "raw",
           "raw": "{\n  \"shopName\": \"KCPM Farm Test M2\",\n  \"province\": \"Thành phố Đà Nẵng\",\n  \"district\": \"Quận Hải Châu\",\n  \"ward\": \"Phường Thạch Thang\",\n  \"streetDetail\": \"TEST M2\",\n  \"ghnProvinceId\": 48,\n  \"ghnDistrictId\": 492,\n  \"ghnWardCode\": \"20233\"\n}",
@@ -283,7 +283,7 @@
             "avatar"
           ]
         },
-        "description": "- **Mã API:** API-SHOP-06\n- **SRS (FR / BR):** FR-SHOP-02 · BR-41\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-05\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Sẵn sàng giao M2 (theo dõi ISSUE-001 nếu trả URL seaweedfs)\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan.",
+        "description": "- **Mã API:** API-SHOP-06\n- **SRS (FR / BR):** FR-SHOP-02 · BR-41\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-05\n- **Lưu ý:** Đọc lại ảnh từ hồ sơ shop sau khi lưu.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng.",
         "body": {
           "mode": "formdata",
           "formdata": [
@@ -331,7 +331,7 @@
             "dashboard"
           ]
         },
-        "description": "- **Mã API:** API-SHOP-07\n- **SRS (FR / BR):** FR-SHOP-03, FR-SHOP-04, FR-SHOP-05, FR-SHOP-06, FR-SHOP-07 · BR-44, BR-45, BR-46, BR-47, BR-48\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-01\n- **Trạng thái M1:** Not Run (chỉ mới dựng khung skeleton ở Bước 13)\n- **Ghi chú kỹ thuật:** Sẵn sàng giao M2 (gồm tổng quan, doanh thu, tỷ lệ hủy, top SP)\n\nỞ M2, thành viên cần:\n1. Điền biến ID/tham số thực tế trên máy mình (tạo dữ liệu thử phụ nếu test sửa/xóa/tiêu lượt).\n2. Viết script `pm.test(...)` kiểm tra status code, JSON schema và quy tắc nghiệp vụ FR/BR.\n3. Nhân bản request này để bổ sung các ca thực tế: dữ liệu không hợp lệ (400/422), thiếu/sai quyền (401/403), không tìm thấy (404), và các ca RISK liên quan."
+        "description": "- **Mã API:** API-SHOP-07\n- **SRS (FR / BR):** FR-SHOP-03, FR-SHOP-04, FR-SHOP-05, FR-SHOP-06, FR-SHOP-07 · BR-44, BR-45, BR-46, BR-47, BR-48\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-01\n- **Lưu ý:** gồm tổng quan, doanh thu, tỷ lệ hủy, top SP\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
       }
     }
   ]

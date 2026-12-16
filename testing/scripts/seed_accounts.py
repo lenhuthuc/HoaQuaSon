@@ -122,7 +122,7 @@ def preflight(cmd):
         cmd, "exec", "-T", "spring-service", "printenv").splitlines() if "=" in line)
     matches(env, {"SPRING_MAIL_HOST": "mailpit", "SPRING_MAIL_PORT": "1025",
                   "SPRING_DATASOURCE_URL": "jdbc:postgresql://postgres:5432/hoaquason",
-                  "CLOUDFLARE_R2_ENDPOINT": "http://seaweedfs:8333",
+                  "CLOUDFLARE_R2_ENDPOINT": "http://local.r2.cloudflarestorage.com",
                   "ADMIN_EMAILS": EMAILS["admin01"]}, "Spring local")
     ghn_mode = "GHN Staging" if env.get("GHN_TOKEN") else "local"
     api = LocalAPI(cmd, "gateway", 3000)
