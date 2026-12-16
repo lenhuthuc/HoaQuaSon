@@ -1,0 +1,813 @@
+{
+  "info": {
+    "_postman_id": "hqs-10-admin",
+    "name": "Hoa Qua Son - 10 Admin (3.10)",
+    "description": "TV3 · Tiến · 18 API\n\nDùng adminToken và dữ liệu thử riêng. Tách bước đồng bộ OCOP cần mạng ngoài.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "API-ADM-01 - GET /api/admin/users",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-ADM-01 (FR-ADM-01 · BR-49).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/admin/users",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "admin",
+            "users"
+          ],
+          "query": [
+            {
+              "key": "noPage",
+              "value": "0",
+              "disabled": true
+            },
+            {
+              "key": "sizePage",
+              "value": "20",
+              "disabled": true
+            }
+          ]
+        },
+        "description": "- **Mã API:** API-ADM-01\n- **SRS (FR / BR):** FR-ADM-01 · BR-49\n- **Quyền:** ADMIN\n- **Profile & ENV:** Mặc định · ENV-01\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    },
+    {
+      "name": "API-ADM-02 - GET /api/admin/users/{id}",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-ADM-02 (FR-ADM-01 · BR-49).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/admin/users/{{userId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "admin",
+            "users",
+            "{{userId}}"
+          ]
+        },
+        "description": "- **Mã API:** API-ADM-02\n- **SRS (FR / BR):** FR-ADM-01 · BR-49\n- **Quyền:** ADMIN\n- **Profile & ENV:** Mặc định · ENV-01\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    },
+    {
+      "name": "API-ADM-03 - DELETE /api/admin/users/{id}",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-ADM-03 (FR-ADM-01 · BR-49).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/admin/users/{{userId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "admin",
+            "users",
+            "{{userId}}"
+          ]
+        },
+        "description": "- **Mã API:** API-ADM-03\n- **SRS (FR / BR):** FR-ADM-01 · BR-49\n- **Quyền:** ADMIN\n- **Profile & ENV:** Mặc định · ENV-01\n- **Lưu ý:** Tạo user phụ để test xóa, giữ nguyên bộ mẫu\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    },
+    {
+      "name": "API-ADM-04 - POST /api/admin/products",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-ADM-04 (FR-ADM-01 · BR-09, BR-49).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/admin/products",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "admin",
+            "products"
+          ]
+        },
+        "description": "- **Mã API:** API-ADM-04\n- **SRS (FR / BR):** FR-ADM-01 · BR-09, BR-49\n- **Quyền:** ADMIN\n- **Profile & ENV:** Mặc định · ENV-01, ENV-05\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng.",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "products",
+              "value": "{\n  \"productName\": \"San pham test M2\",\n  \"price\": 50000,\n  \"quantity\": 10,\n  \"unitWeightGrams\": 500,\n  \"totalStockWeightKg\": 5.0,\n  \"shelfLifeDays\": 7,\n  \"categoryId\": 1,\n  \"description\": \"Mo ta san pham test M2\",\n  \"batchId\": null,\n  \"origin\": \"Da Nang\"\n}",
+              "type": "text",
+              "disabled": false,
+              "contentType": "application/json"
+            },
+            {
+              "key": "file",
+              "type": "file",
+              "src": [],
+              "disabled": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "API-ADM-05 - PUT /api/admin/products/{id}",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-ADM-05 (FR-ADM-01 · BR-09, BR-49).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/admin/products/{{productId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "admin",
+            "products",
+            "{{productId}}"
+          ]
+        },
+        "description": "- **Mã API:** API-ADM-05\n- **SRS (FR / BR):** FR-ADM-01 · BR-09, BR-49\n- **Quyền:** ADMIN\n- **Profile & ENV:** Mặc định · ENV-01, ENV-05\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng.",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "products",
+              "value": "{\n  \"productName\": \"San pham test M2\",\n  \"price\": 50000,\n  \"quantity\": 10,\n  \"unitWeightGrams\": 500,\n  \"totalStockWeightKg\": 5.0,\n  \"shelfLifeDays\": 7,\n  \"categoryId\": 1,\n  \"description\": \"Mo ta san pham test M2\",\n  \"batchId\": null,\n  \"origin\": \"Da Nang\"\n}",
+              "type": "text",
+              "disabled": false,
+              "contentType": "application/json"
+            },
+            {
+              "key": "file",
+              "type": "file",
+              "src": [],
+              "disabled": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "API-ADM-06 - DELETE /api/admin/products/{id}",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-ADM-06 (FR-ADM-01 · BR-09, BR-49).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/admin/products/{{productId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "admin",
+            "products",
+            "{{productId}}"
+          ]
+        },
+        "description": "- **Mã API:** API-ADM-06\n- **SRS (FR / BR):** FR-ADM-01 · BR-09, BR-49\n- **Quyền:** ADMIN\n- **Profile & ENV:** Mặc định · ENV-01\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    },
+    {
+      "name": "API-ADM-07 - GET /api/admin/seller-applications",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-ADM-07 (FR-ADM-02 · BR-42, BR-49).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/admin/seller-applications",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "admin",
+            "seller-applications"
+          ],
+          "query": [
+            {
+              "key": "status",
+              "value": "SUBMITTED",
+              "disabled": true
+            }
+          ]
+        },
+        "description": "- **Mã API:** API-ADM-07\n- **SRS (FR / BR):** FR-ADM-02 · BR-42, BR-49\n- **Quyền:** ADMIN\n- **Profile & ENV:** Mặc định · ENV-01\n- **Lưu ý:** Đã dùng ở seed 11.4\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    },
+    {
+      "name": "API-ADM-08 - GET /api/admin/seller-applications/{id}/documents/{type}",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-ADM-08 (FR-ADM-02 · BR-42, BR-49).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/admin/seller-applications/{{applicationId}}/documents/{{documentType}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "admin",
+            "seller-applications",
+            "{{applicationId}}",
+            "documents",
+            "{{documentType}}"
+          ]
+        },
+        "description": "- **Mã API:** API-ADM-08\n- **SRS (FR / BR):** FR-ADM-02 · BR-42, BR-49\n- **Quyền:** ADMIN\n- **Profile & ENV:** Mặc định · ENV-05\n- **Lưu ý:** Đã dùng ở seed 11.4 (6/6 PDF khớp byte)\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    },
+    {
+      "name": "API-ADM-09 - PUT /api/admin/seller-applications/{id}/start-review",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-ADM-09 (FR-ADM-02 · BR-42, BR-43, BR-49).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/admin/seller-applications/{{applicationId}}/start-review",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "admin",
+            "seller-applications",
+            "{{applicationId}}",
+            "start-review"
+          ]
+        },
+        "description": "- **Mã API:** API-ADM-09\n- **SRS (FR / BR):** FR-ADM-02 · BR-42, BR-43, BR-49\n- **Quyền:** ADMIN\n- **Profile & ENV:** Mặc định · ENV-01, ENV-06\n- **Lưu ý:** Đã dùng ở seed 11.4 · M2 dùng hồ sơ mới test RISK-03\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    },
+    {
+      "name": "API-ADM-10 - PUT /api/admin/seller-applications/{id}/review",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-ADM-10 (FR-ADM-02 · BR-42, BR-43, BR-49).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/admin/seller-applications/{{applicationId}}/review",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "admin",
+            "seller-applications",
+            "{{applicationId}}",
+            "review"
+          ]
+        },
+        "description": "- **Mã API:** API-ADM-10\n- **SRS (FR / BR):** FR-ADM-02 · BR-42, BR-43, BR-49\n- **Quyền:** ADMIN\n- **Profile & ENV:** Mặc định · ENV-01, ENV-06\n- **Lưu ý:** Đã dùng ở seed 11.4 · M2 dùng hồ sơ mới test RISK-03\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"action\": \"APPROVE\",\n  \"note\": \"KCPM M2 review note\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "API-ADM-11 - GET /api/admin/analytics/overview",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-ADM-11 (FR-ADM-04 · BR-49).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/admin/analytics/overview",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "admin",
+            "analytics",
+            "overview"
+          ]
+        },
+        "description": "- **Mã API:** API-ADM-11\n- **SRS (FR / BR):** FR-ADM-04 · BR-49\n- **Quyền:** ADMIN\n- **Profile & ENV:** Mặc định · ENV-01\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    },
+    {
+      "name": "API-ADM-12 - GET /api/admin/analytics/top-products",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-ADM-12 (FR-ADM-04 · BR-49).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/admin/analytics/top-products",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "admin",
+            "analytics",
+            "top-products"
+          ],
+          "query": [
+            {
+              "key": "limit",
+              "value": "10",
+              "disabled": true
+            }
+          ]
+        },
+        "description": "- **Mã API:** API-ADM-12\n- **SRS (FR / BR):** FR-ADM-04 · BR-49\n- **Quyền:** ADMIN\n- **Profile & ENV:** Mặc định · ENV-01\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    },
+    {
+      "name": "API-ADM-13 - GET /api/admin/analytics/top-sellers",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-ADM-13 (FR-ADM-04 · BR-49).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/admin/analytics/top-sellers",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "admin",
+            "analytics",
+            "top-sellers"
+          ],
+          "query": [
+            {
+              "key": "limit",
+              "value": "10",
+              "disabled": true
+            }
+          ]
+        },
+        "description": "- **Mã API:** API-ADM-13\n- **SRS (FR / BR):** FR-ADM-04 · BR-49\n- **Quyền:** ADMIN\n- **Profile & ENV:** Mặc định · ENV-01\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    },
+    {
+      "name": "API-ADM-14 - GET /api/admin/analytics/escalated-returns",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-ADM-14 (FR-ADM-03 · BR-38, BR-40, BR-49).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/admin/analytics/escalated-returns",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "admin",
+            "analytics",
+            "escalated-returns"
+          ]
+        },
+        "description": "- **Mã API:** API-ADM-14\n- **SRS (FR / BR):** FR-ADM-03 · BR-38, BR-40, BR-49\n- **Quyền:** ADMIN\n- **Profile & ENV:** Mặc định · ENV-01\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    },
+    {
+      "name": "API-ADM-15 - POST /api/admin/analytics/returns/{returnId}/resolve",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-ADM-15 (FR-ADM-03 · BR-38, BR-40, BR-49).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/admin/analytics/returns/{{returnId}}/resolve?action=REFUND",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "admin",
+            "analytics",
+            "returns",
+            "{{returnId}}",
+            "resolve"
+          ],
+          "query": [
+            {
+              "key": "action",
+              "value": "REFUND",
+              "disabled": false
+            }
+          ]
+        },
+        "description": "- **Mã API:** API-ADM-15\n- **SRS (FR / BR):** FR-ADM-03 · BR-38, BR-40, BR-49\n- **Quyền:** ADMIN\n- **Profile & ENV:** Mặc định · ENV-01\n- **Lưu ý:** kiểm tra Q03\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"note\": \"Admin duyet hoan tien (test M2)\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "API-ADM-16 - POST /api/admin/ocop/sync",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-ADM-16 (FR-ADM-05 · BR-49).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/admin/ocop/sync",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "admin",
+            "ocop",
+            "sync"
+          ]
+        },
+        "description": "- **Mã API:** API-ADM-16\n- **SRS (FR / BR):** FR-ADM-05 · BR-49\n- **Quyền:** ADMIN\n- **Profile & ENV:** Mặc định · ENV-01 (gọi ocop.gov.vn bên ngoài)\n- **Lưu ý:** Cron tắt (OCOP_CRAWLER_CRON=-); M2 test gọi thủ công (phụ thuộc mạng ngoài)\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    },
+    {
+      "name": "API-ADM-17 - GET /api/admin/ocop/verify",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-ADM-17 (FR-ADM-05 · BR-49).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/admin/ocop/verify?productName=Xoai",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "admin",
+            "ocop",
+            "verify"
+          ],
+          "query": [
+            {
+              "key": "productName",
+              "value": "Xoai",
+              "disabled": false
+            },
+            {
+              "key": "producerName",
+              "value": "",
+              "disabled": true
+            }
+          ]
+        },
+        "description": "- **Mã API:** API-ADM-17\n- **SRS (FR / BR):** FR-ADM-05 · BR-49\n- **Quyền:** ADMIN\n- **Profile & ENV:** Mặc định · ENV-01\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    },
+    {
+      "name": "API-ADM-18 - GET /api/admin/ocop/products/{productId}/verify",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-ADM-18 (FR-ADM-05 · BR-49).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/admin/ocop/products/{{productId}}/verify",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "admin",
+            "ocop",
+            "products",
+            "{{productId}}",
+            "verify"
+          ]
+        },
+        "description": "- **Mã API:** API-ADM-18\n- **SRS (FR / BR):** FR-ADM-05 · BR-49\n- **Quyền:** ADMIN\n- **Profile & ENV:** Mặc định · ENV-01\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    }
+  ]
+}

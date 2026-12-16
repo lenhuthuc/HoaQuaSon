@@ -1,0 +1,1529 @@
+{
+  "info": {
+    "_postman_id": "hqs-11-extensions",
+    "name": "Hoa Qua Son - 11 Extensions (3.11)",
+    "description": "TV5 · Huy · 35 API\n\nKiểm tra lô, nhật ký, QR, tin ngắn, xu, uy tín và ảnh. Chat trong phòng livestream thuộc API-LIVE-03. Bật profile ai cho tìm kiếm vector. Phân biệt dữ liệu local với phản hồi từ model bên ngoài và phát video thực tế.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 - Traceability & Farming Journal",
+      "item": [
+        {
+          "name": "API-TRACE-01 - GET /api/seller/batches",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-TRACE-01 (FR-TRACE-01 · BR-50).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{sellerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/seller/batches",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "seller",
+                "batches"
+              ]
+            },
+            "description": "- **Mã API:** API-TRACE-01\n- **SRS (FR / BR):** FR-TRACE-01 · BR-50\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-01\n- **Lưu ý:** Đã dùng ở seed 11.5 (8 lô)\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+          }
+        },
+        {
+          "name": "API-TRACE-02 - POST /api/seller/batches",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-TRACE-02 (FR-TRACE-01 · BR-50).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{sellerToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/seller/batches",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "seller",
+                "batches"
+              ]
+            },
+            "description": "- **Mã API:** API-TRACE-02\n- **SRS (FR / BR):** FR-TRACE-01 · BR-50\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-01\n- **Lưu ý:** Đã dùng ở seed 11.5\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"batchName\": \"Lo nong san test M2\",\n  \"cropType\": \"Xoai cat\",\n  \"startDate\": \"2026-12-01\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "API-TRACE-03 - POST /api/farming-journal",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-TRACE-03 (FR-TRACE-01 · BR-50).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{sellerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/farming-journal",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "farming-journal"
+              ]
+            },
+            "description": "- **Mã API:** API-TRACE-03\n- **SRS (FR / BR):** FR-TRACE-01 · BR-50\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-02, ENV-05\n- **Lưu ý:** lưu MongoDB\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "data",
+                  "value": "{\n  \"batchId\": \"{{batchId}}\",\n  \"note\": \"Bon phan huu co (test M2)\",\n  \"activityType\": \"FERTILIZING\",\n  \"weatherCondition\": \"SUNNY\"\n}",
+                  "type": "text",
+                  "disabled": false,
+                  "contentType": "application/json"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": [],
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "API-TRACE-04 - GET /api/farming-journal/batch/{batchId}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-TRACE-04 (FR-TRACE-01 · BR-50).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{sellerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/farming-journal/batch/{{batchId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "farming-journal",
+                "batch",
+                "{{batchId}}"
+              ]
+            },
+            "description": "- **Mã API:** API-TRACE-04\n- **SRS (FR / BR):** FR-TRACE-01 · BR-50\n- **Quyền:** Authenticated (JWT — /api/farming-journal/** cần JWT)\n- **Profile & ENV:** Mặc định · ENV-02\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+          }
+        },
+        {
+          "name": "API-TRACE-05 - GET /api/farming-journal/my-entries",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-TRACE-05 (FR-TRACE-01 · BR-50).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{sellerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/farming-journal/my-entries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "farming-journal",
+                "my-entries"
+              ]
+            },
+            "description": "- **Mã API:** API-TRACE-05\n- **SRS (FR / BR):** FR-TRACE-01 · BR-50\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-02\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+          }
+        },
+        {
+          "name": "API-TRACE-06 - GET /api/farming-journal/media",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-TRACE-06 (FR-TRACE-01 · BR-50).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{sellerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/farming-journal/media?url={{mediaUrl}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "farming-journal",
+                "media"
+              ],
+              "query": [
+                {
+                  "key": "url",
+                  "value": "{{mediaUrl}}",
+                  "disabled": false
+                }
+              ]
+            },
+            "description": "- **Mã API:** API-TRACE-06\n- **SRS (FR / BR):** FR-TRACE-01 · BR-50\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-05\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+          }
+        },
+        {
+          "name": "API-TRACE-07 - GET /api/farming-journal/media/{filename}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-TRACE-07 (FR-TRACE-01 · BR-50).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{sellerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/farming-journal/media/{{mediaFilename}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "farming-journal",
+                "media",
+                "{{mediaFilename}}"
+              ]
+            },
+            "description": "- **Mã API:** API-TRACE-07\n- **SRS (FR / BR):** FR-TRACE-01 · BR-50\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-05\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+          }
+        },
+        {
+          "name": "API-TRACE-08 - DELETE /api/farming-journal/{id}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-TRACE-08 (FR-TRACE-01 · BR-50).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{sellerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/farming-journal/{{journalId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "farming-journal",
+                "{{journalId}}"
+              ]
+            },
+            "description": "- **Mã API:** API-TRACE-08\n- **SRS (FR / BR):** FR-TRACE-01 · BR-50\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-02\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+          }
+        },
+        {
+          "name": "API-TRACE-09 - GET /api/traceability/{batchId}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-TRACE-09 (FR-TRACE-02 · BR-50).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/traceability/{{batchId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "traceability",
+                "{{batchId}}"
+              ]
+            },
+            "description": "- **Mã API:** API-TRACE-09\n- **SRS (FR / BR):** FR-TRACE-02 · BR-50\n- **Quyền:** Public (GET permitAll)\n- **Profile & ENV:** Mặc định · ENV-01, ENV-02\n- **Lưu ý:** dùng UUID lô từ seed 11.5\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+          }
+        },
+        {
+          "name": "API-TRACE-10 - POST /api/traceability/{batchId}/generate-qr",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-TRACE-10 (FR-TRACE-02 · BR-50).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{sellerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/traceability/{{batchId}}/generate-qr",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "traceability",
+                "{{batchId}}",
+                "generate-qr"
+              ],
+              "query": [
+                {
+                  "key": "baseUrl",
+                  "value": "http://localhost:3001",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "- **Mã API:** API-TRACE-10\n- **SRS (FR / BR):** FR-TRACE-02 · BR-50\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-01\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+          }
+        },
+        {
+          "name": "API-TRACE-11 - GET /api/traceability/{batchId}/qr-base64",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-TRACE-11 (FR-TRACE-02 · BR-50).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/traceability/{{batchId}}/qr-base64",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "traceability",
+                "{{batchId}}",
+                "qr-base64"
+              ],
+              "query": [
+                {
+                  "key": "baseUrl",
+                  "value": "http://localhost:3001",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "- **Mã API:** API-TRACE-11\n- **SRS (FR / BR):** FR-TRACE-02 · BR-50\n- **Quyền:** Public (GET permitAll)\n- **Profile & ENV:** Mặc định · ENV-01\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 - Stories",
+      "item": [
+        {
+          "name": "API-STORY-01 - GET /api/stories",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-STORY-01 (FR-STORY-01 · BR-50, BR-51).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/stories",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "stories"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0",
+                  "disabled": true
+                },
+                {
+                  "key": "size",
+                  "value": "20",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "- **Mã API:** API-STORY-01\n- **SRS (FR / BR):** FR-STORY-01 · BR-50, BR-51\n- **Quyền:** Public (GET permitAll)\n- **Profile & ENV:** Mặc định · ENV-01\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+          }
+        },
+        {
+          "name": "API-STORY-02 - GET /api/stories/seller/{sellerId}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-STORY-02 (FR-STORY-01 · BR-50, BR-51).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/stories/seller/{{sellerId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "stories",
+                "seller",
+                "{{sellerId}}"
+              ]
+            },
+            "description": "- **Mã API:** API-STORY-02\n- **SRS (FR / BR):** FR-STORY-01 · BR-50, BR-51\n- **Quyền:** Public (GET permitAll)\n- **Profile & ENV:** Mặc định · ENV-01\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+          }
+        },
+        {
+          "name": "API-STORY-03 - GET /api/seller/stories/my",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-STORY-03 (FR-STORY-01 · BR-50, BR-51).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{sellerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/seller/stories/my",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "seller",
+                "stories",
+                "my"
+              ]
+            },
+            "description": "- **Mã API:** API-STORY-03\n- **SRS (FR / BR):** FR-STORY-01 · BR-50, BR-51\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-01\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+          }
+        },
+        {
+          "name": "API-STORY-04 - POST /api/seller/stories",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-STORY-04 (FR-STORY-01 · BR-50, BR-51).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{sellerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/seller/stories",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "seller",
+                "stories"
+              ]
+            },
+            "description": "- **Mã API:** API-STORY-04\n- **SRS (FR / BR):** FR-STORY-01 · BR-50, BR-51\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-01, ENV-05\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "title",
+                  "value": "Nhat ky thu hoach (test M2)",
+                  "type": "text",
+                  "disabled": false
+                },
+                {
+                  "key": "media",
+                  "type": "file",
+                  "src": [],
+                  "disabled": false
+                },
+                {
+                  "key": "content",
+                  "value": "Thu hoach sang som",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "activityType",
+                  "value": "HARVESTING",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "batchId",
+                  "value": "{{batchId}}",
+                  "type": "text",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "API-STORY-05 - DELETE /api/seller/stories/{id}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-STORY-05 (FR-STORY-01 · BR-50, BR-51).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{sellerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/seller/stories/{{storyId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "seller",
+                "stories",
+                "{{storyId}}"
+              ]
+            },
+            "description": "- **Mã API:** API-STORY-05\n- **SRS (FR / BR):** FR-STORY-01 · BR-50, BR-51\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-01\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 - AgriCoin & Trust Score",
+      "item": [
+        {
+          "name": "API-COIN-01 - GET /api/coins/balance",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-COIN-01 (FR-COIN-01 · BR-53).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{buyerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/coins/balance",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "coins",
+                "balance"
+              ]
+            },
+            "description": "- **Mã API:** API-COIN-01\n- **SRS (FR / BR):** FR-COIN-01 · BR-53\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-01\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+          }
+        },
+        {
+          "name": "API-COIN-02 - GET /api/coins/history",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-COIN-02 (FR-COIN-01 · BR-53).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{buyerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/coins/history",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "coins",
+                "history"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0",
+                  "disabled": true
+                },
+                {
+                  "key": "size",
+                  "value": "20",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "- **Mã API:** API-COIN-02\n- **SRS (FR / BR):** FR-COIN-01 · BR-53\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-01\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+          }
+        },
+        {
+          "name": "API-TRUST-01 - GET /api/trust-score/{sellerId}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-TRUST-01 (FR-TRUST-01 · BR-53).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/trust-score/{{sellerId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "trust-score",
+                "{{sellerId}}"
+              ]
+            },
+            "description": "- **Mã API:** API-TRUST-01\n- **SRS (FR / BR):** FR-TRUST-01 · BR-53\n- **Quyền:** Public (GET permitAll)\n- **Profile & ENV:** Mặc định · ENV-01\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+          }
+        },
+        {
+          "name": "API-TRUST-02 - POST /api/trust-score/recalculate",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-TRUST-02 (FR-TRUST-01 · BR-53).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{sellerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/trust-score/recalculate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "trust-score",
+                "recalculate"
+              ]
+            },
+            "description": "- **Mã API:** API-TRUST-02\n- **SRS (FR / BR):** FR-TRUST-01 · BR-53\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-01\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 - Gateway Upload",
+      "item": [
+        {
+          "name": "API-UPL-01 - POST /api/upload/image",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-UPL-01 (FR-TRACE-01 · BR-50).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{buyerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/upload/image",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "upload",
+                "image"
+              ]
+            },
+            "description": "- **Mã API:** API-UPL-01\n- **SRS (FR / BR):** FR-TRACE-01 · BR-50\n- **Quyền:** Authenticated (JWT tại Gateway)\n- **Profile & ENV:** Mặc định · ENV-13\n- **Lưu ý:** ghi đĩa gateway_uploads + trích EXIF GPS\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": [],
+                  "disabled": false
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "API-UPL-02 - POST /api/upload/multiple",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-UPL-02 (FR-TRACE-01 · BR-50).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{buyerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/upload/multiple",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "upload",
+                "multiple"
+              ]
+            },
+            "description": "- **Mã API:** API-UPL-02\n- **SRS (FR / BR):** FR-TRACE-01 · BR-50\n- **Quyền:** Authenticated (JWT tại Gateway)\n- **Profile & ENV:** Mặc định · ENV-13\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "images",
+                  "type": "file",
+                  "src": [],
+                  "disabled": false
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 - Livestream",
+      "item": [
+        {
+          "name": "API-LIVE-01 - GET /api/livestream/active",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-LIVE-01 (FR-LIVE-01 · BR-54).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/livestream/active",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "livestream",
+                "active"
+              ]
+            },
+            "description": "- **Mã API:** API-LIVE-01\n- **SRS (FR / BR):** FR-LIVE-01 · BR-54\n- **Quyền:** Public (optionalAuth)\n- **Profile & ENV:** Mặc định (Redis) · ENV-03\n- **Lưu ý:** Kiểm tra danh sách phiên trước và sau khi mở phòng.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+          }
+        },
+        {
+          "name": "API-LIVE-02 - GET /api/livestream/{streamKey}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-LIVE-02 (FR-LIVE-01 · BR-54).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/livestream/{{streamKey}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "livestream",
+                "{{streamKey}}"
+              ]
+            },
+            "description": "- **Mã API:** API-LIVE-02\n- **SRS (FR / BR):** FR-LIVE-01 · BR-54\n- **Quyền:** Public (optionalAuth)\n- **Profile & ENV:** Mặc định (Redis) · ENV-03\n- **Lưu ý:** Dùng streamKey của phiên thử.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+          }
+        },
+        {
+          "name": "API-LIVE-03 - GET /api/livestream/{streamKey}/chat-history",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-LIVE-03 (FR-LIVE-01 · BR-54).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/livestream/{{streamKey}}/chat-history",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "livestream",
+                "{{streamKey}}",
+                "chat-history"
+              ]
+            },
+            "description": "- **Mã API:** API-LIVE-03\n- **SRS (FR / BR):** FR-LIVE-01 · BR-54\n- **Quyền:** Public (optionalAuth)\n- **Profile & ENV:** Mặc định (Redis) · ENV-03\n- **Lưu ý:** Kiểm tra lịch sử chat trong phòng. Tin nhắn cá nhân thuộc TV1.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+          }
+        },
+        {
+          "name": "API-LIVE-04 - POST /api/livestream/start",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-LIVE-04 (FR-LIVE-01 · BR-54).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{sellerToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/livestream/start",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "livestream",
+                "start"
+              ]
+            },
+            "description": "- **Mã API:** API-LIVE-04\n- **SRS (FR / BR):** FR-LIVE-01 · BR-54\n- **Quyền:** Authenticated (JWT tại Gateway)\n- **Profile & ENV:** livestream · ENV-03, ENV-14\n- **Lưu ý:** Dùng profile livestream để kiểm tra cùng MediaMTX.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Phien live test M2\",\n  \"products\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "API-LIVE-05 - PUT /api/livestream/{streamKey}/products",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-LIVE-05 (FR-LIVE-01 · BR-54).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{sellerToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/livestream/{{streamKey}}/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "livestream",
+                "{{streamKey}}",
+                "products"
+              ]
+            },
+            "description": "- **Mã API:** API-LIVE-05\n- **SRS (FR / BR):** FR-LIVE-01 · BR-54\n- **Quyền:** Authenticated (JWT chủ phòng)\n- **Profile & ENV:** livestream · ENV-03, ENV-14\n- **Lưu ý:** Đối chiếu sản phẩm của phòng sau khi cập nhật.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"products\": [\n    {\n      \"id\": 1,\n      \"name\": \"Xoai cat\",\n      \"price\": 50000,\n      \"quantity\": 10\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "API-LIVE-06 - POST /api/livestream/stop",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-LIVE-06 (FR-LIVE-01 · BR-54).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{sellerToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/livestream/stop",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "livestream",
+                "stop"
+              ]
+            },
+            "description": "- **Mã API:** API-LIVE-06\n- **SRS (FR / BR):** FR-LIVE-01 · BR-54\n- **Quyền:** Authenticated (JWT chủ phòng)\n- **Profile & ENV:** livestream · ENV-03, ENV-14\n- **Lưu ý:** Đối chiếu trạng thái phòng sau khi dừng.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"streamKey\": \"{{streamKey}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "API-LIVE-07 - POST /api/livestream/{streamKey}/order",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-LIVE-07 (FR-LIVE-02 · BR-11, BR-14, BR-16, BR-19, BR-54).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{buyerToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/livestream/{{streamKey}}/order",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "livestream",
+                "{{streamKey}}",
+                "order"
+              ]
+            },
+            "description": "- **Mã API:** API-LIVE-07\n- **SRS (FR / BR):** FR-LIVE-02 · BR-11, BR-14, BR-16, BR-19, BR-54\n- **Quyền:** Authenticated (JWT tại Gateway)\n- **Profile & ENV:** Mặc định / livestream · ENV-03, ENV-01\n- **Lưu ý:** Đối chiếu giỏ và đơn hàng sau khi gọi. Xác minh kết quả thực tế (Q01).\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": 1,\n  \"quantity\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 - AI & Semantic Search",
+      "item": [
+        {
+          "name": "API-AI-01 - POST /api/search/embed-product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-AI-01 (FR-AI-02 · BR-10, BR-55).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/search/embed-product",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "search",
+                "embed-product"
+              ]
+            },
+            "description": "- **Mã API:** API-AI-01\n- **SRS (FR / BR):** FR-AI-02 · BR-10, BR-55\n- **Quyền:** Public (qua Gateway proxy)\n- **Profile & ENV:** ai · ENV-14\n- **Lưu ý:** Bật profile ai và dùng sản phẩm thử.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"product_id\": 1,\n  \"product_name\": \"Xoai cat hoa loc\",\n  \"description\": \"Xoai chin cay ngot thanh\",\n  \"category\": \"Trai cay\",\n  \"price\": 65000,\n  \"image\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "API-AI-02 - POST /api/search/embed-bulk",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-AI-02 (FR-AI-02 · BR-10, BR-55).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/search/embed-bulk",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "search",
+                "embed-bulk"
+              ]
+            },
+            "description": "- **Mã API:** API-AI-02\n- **SRS (FR / BR):** FR-AI-02 · BR-10, BR-55\n- **Quyền:** Public (qua Gateway proxy)\n- **Profile & ENV:** ai · ENV-14\n- **Lưu ý:** Nạp vector thử vào Qdrant trước khi tìm kiếm.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"products\": [\n    {\n      \"product_id\": 1,\n      \"product_name\": \"Xoai cat hoa loc\",\n      \"description\": \"Xoai chin cay ngot thanh\",\n      \"category\": \"Trai cay\",\n      \"price\": 65000,\n      \"image\": null\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "API-AI-03 - GET /api/search/semantic",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-AI-03 (FR-AI-02 · BR-10, BR-55).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/search/semantic?q=trai cay giai nhiet",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "search",
+                "semantic"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "trai cay giai nhiet",
+                  "disabled": false
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "disabled": true
+                },
+                {
+                  "key": "category",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "- **Mã API:** API-AI-03\n- **SRS (FR / BR):** FR-AI-02 · BR-10, BR-55\n- **Quyền:** Public (qua Gateway proxy)\n- **Profile & ENV:** ai · ENV-14\n- **Lưu ý:** Đối chiếu kết quả với sản phẩm đã nạp vector.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+          }
+        },
+        {
+          "name": "API-AI-04 - DELETE /api/search/product/{product_id}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-AI-04 (FR-AI-02 · BR-55).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/search/product/{{productId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "search",
+                "product",
+                "{{productId}}"
+              ]
+            },
+            "description": "- **Mã API:** API-AI-04\n- **SRS (FR / BR):** FR-AI-02 · BR-55\n- **Quyền:** Public (qua Gateway proxy)\n- **Profile & ENV:** ai · ENV-14\n- **Lưu ý:** Chỉ xóa vector thử do bạn tạo.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+          }
+        },
+        {
+          "name": "API-AI-05 - POST /api/chatbot/message",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-AI-05 (FR-AI-02 · BR-55).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/chatbot/message",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "chatbot",
+                "message"
+              ]
+            },
+            "description": "- **Mã API:** API-AI-05\n- **SRS (FR / BR):** FR-AI-02 · BR-55\n- **Quyền:** Public (qua Gateway proxy)\n- **Profile & ENV:** ai · ENV-10, ENV-14\n- **Lưu ý:** Phân biệt lỗi đầu vào, phản hồi dự phòng và kết quả từ Groq.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Lam the nao de dang ban san pham?\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "API-AI-06 - POST /api/ai/generate-post",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-AI-06 (FR-AI-01 · BR-55).",
+                  "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+                  "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ai/generate-post",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ai",
+                "generate-post"
+              ]
+            },
+            "description": "- **Mã API:** API-AI-06\n- **SRS (FR / BR):** FR-AI-01 · BR-55\n- **Quyền:** Public (qua Gateway proxy)\n- **Profile & ENV:** ai · ENV-10, ENV-14\n- **Lưu ý:** Dùng ảnh thử. Ghi rõ nguồn sinh nội dung và kết quả dự phòng.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "images",
+                  "type": "file",
+                  "src": [],
+                  "disabled": false
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

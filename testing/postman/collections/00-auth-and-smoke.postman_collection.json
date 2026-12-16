@@ -1,0 +1,427 @@
+{
+  "info": {
+    "_postman_id": "hqs-00-auth-and-smoke",
+    "name": "Hoa Qua Son - 00 Auth & Smoke (SM-01..SM-10)",
+    "description": "Chạy thư mục 01 - Smoke Test theo thứ tự khi kiểm tra môi trường. Chạy riêng 00 - Auth sau cùng để đặt lại token Admin, Buyer và Seller của bộ mẫu.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "00 - Auth",
+      "item": [
+        {
+          "name": "Login Admin (lưu adminToken)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "const body = pm.response.json();",
+                  "pm.test('Có access token', function () { pm.expect(body.token.access).to.be.a('string').and.not.be.empty; });",
+                  "if (body.token && body.token.access) {",
+                  "  pm.environment.set('adminToken', body.token.access);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"{{admin01Email}}\", \"password\": \"{{admin01Password}}\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/user/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "user", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Login Buyer (lưu buyerToken)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "const body = pm.response.json();",
+                  "pm.test('Có access token', function () { pm.expect(body.token.access).to.be.a('string').and.not.be.empty; });",
+                  "if (body.token && body.token.access) {",
+                  "  pm.environment.set('buyerToken', body.token.access);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"{{buyer01Email}}\", \"password\": \"{{buyer01Password}}\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/user/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "user", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Login Seller (lưu sellerToken)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "const body = pm.response.json();",
+                  "pm.test('Có access token', function () { pm.expect(body.token.access).to.be.a('string').and.not.be.empty; });",
+                  "if (body.token && body.token.access) {",
+                  "  pm.environment.set('sellerToken', body.token.access);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"{{seller01Email}}\", \"password\": \"{{seller01Password}}\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/user/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "user", "auth", "login"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "01 - Smoke Test (SM-01..SM-10)",
+      "item": [
+        {
+          "name": "SM-01 - Spring Health",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "const body = pm.response.json();",
+                  "pm.test('Spring service healthy', function () {",
+                  "  pm.expect(body.success).to.eql(true);",
+                  "  pm.expect(body.data.service).to.eql('spring-service');",
+                  "  pm.expect(body.data.status).to.eql('ok');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{springUrl}}/health",
+              "host": ["{{springUrl}}"],
+              "path": ["health"]
+            }
+          }
+        },
+        {
+          "name": "SM-02 - Gateway Health",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "const body = pm.response.json();",
+                  "pm.test('Gateway healthy', function () {",
+                  "  pm.expect(body.success).to.eql(true);",
+                  "  pm.expect(body.data.service).to.eql('gateway');",
+                  "  pm.expect(body.data.status).to.eql('ok');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
+            }
+          }
+        },
+        {
+          "name": "SM-03 - Root Categories",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "const body = pm.response.json();",
+                  "const list = Array.isArray(body) ? body : (body.data || []);",
+                  "pm.test('Co 9 danh muc goc', function () {",
+                  "  pm.expect(list).to.be.an('array').with.lengthOf(9);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/categories",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "categories"]
+            }
+          }
+        },
+        {
+          "name": "SM-04 - All Categories",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "const body = pm.response.json();",
+                  "const list = Array.isArray(body) ? body : (body.data || []);",
+                  "pm.test('Co 26 danh muc trong seed 02', function () {",
+                  "  pm.expect(list).to.be.an('array').with.lengthOf(26);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/categories/all",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "categories", "all"]
+            }
+          }
+        },
+        {
+          "name": "SM-05 - Shipping Provinces (local seed)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "const body = pm.response.json();",
+                  "const list = Array.isArray(body) ? body : (body.data || []);",
+                  "pm.test('Co 63 tinh/thanh pho', function () {",
+                  "  pm.expect(body.success).to.eql(true);",
+                  "  pm.expect(list).to.be.an('array').with.lengthOf(63);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/shipping/provinces",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "shipping", "provinces"]
+            }
+          }
+        },
+        {
+          "name": "SM-06 - Products List",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "const body = pm.response.json();",
+                  "const list = Array.isArray(body) ? body : (body.data || body.content || []);",
+                  "pm.test('Danh sach san pham la mang hop le', function () {",
+                  "  pm.expect(list).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products"]
+            }
+          }
+        },
+        {
+          "name": "SM-07 - Register Smoke Buyer",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const uniqueEmail = 'smoke.' + Date.now() + '.' + Math.floor(Math.random() * 1000) + '@example.test';",
+                  "pm.environment.set('smokeEmail', uniqueEmail);",
+                  "pm.environment.set('smokePassword', 'SmokeTest@123');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "const body = pm.response.json();",
+                  "pm.test('Dang ky thanh cong', function () {",
+                  "  pm.expect(body).to.be.an('object');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{smokeEmail}}\",\n  \"password\": \"{{smokePassword}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/user/auth/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "user", "auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "SM-08 - Login Smoke Buyer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "const body = pm.response.json();",
+                  "pm.test('Nhan duoc access va refresh token', function () {",
+                  "  pm.expect(body.token).to.be.an('object');",
+                  "  pm.expect(body.token.access).to.be.a('string').and.not.be.empty;",
+                  "  pm.expect(body.token.refresh).to.be.a('string').and.not.be.empty;",
+                  "});",
+                  "if (body.token && body.token.access) {",
+                  "  pm.environment.set('buyerToken', body.token.access);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{smokeEmail}}\",\n  \"password\": \"{{smokePassword}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/user/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "user", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "SM-09 - Get Smoke Profile",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "const body = pm.response.json();",
+                  "pm.test('Ho so khop smokeEmail', function () {",
+                  "  pm.expect(body.email).to.eql(pm.environment.get('smokeEmail'));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{buyerToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/user/profile",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "user", "profile"]
+            }
+          }
+        },
+        {
+          "name": "SM-10 - Get Smoke Cart Items",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "const body = pm.response.json();",
+                  "pm.test('Gio hang rong hop le voi nguoi mua moi', function () {",
+                  "  pm.expect(body).to.be.an('array').with.lengthOf(0);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{buyerToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart/items",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "cart", "items"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

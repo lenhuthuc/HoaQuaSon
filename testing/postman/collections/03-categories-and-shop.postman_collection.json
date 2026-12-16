@@ -1,0 +1,138 @@
+{
+  "info": {
+    "_postman_id": "hqs-03-categories-and-shop",
+    "name": "Hoa Qua Son - 03 Categories & Shop (3.3)",
+    "description": "TV1 · Nhân (nhóm trưởng) · 4 API\n\nĐọc danh mục, tra cửa hàng theo userId của seller01 hoặc seller02 trên máy bạn.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "API-CAT-01 - GET /api/categories",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-CAT-01 (FR-CAT-01 · BR-07).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/categories",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "categories"
+          ]
+        },
+        "description": "- **Mã API:** API-CAT-01\n- **SRS (FR / BR):** FR-CAT-01 · BR-07\n- **Quyền:** Public\n- **Profile & ENV:** Mặc định · ENV-01\n- **Lưu ý:** Đã smoke (SM-03, 9 danh mục gốc; loại trùng alias '/')\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    },
+    {
+      "name": "API-CAT-02 - GET /api/categories/{id}/children",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-CAT-02 (FR-CAT-01 · BR-07).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/categories/{{categoryId}}/children",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "categories",
+            "{{categoryId}}",
+            "children"
+          ]
+        },
+        "description": "- **Mã API:** API-CAT-02\n- **SRS (FR / BR):** FR-CAT-01 · BR-07\n- **Quyền:** Public\n- **Profile & ENV:** Mặc định · ENV-01\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    },
+    {
+      "name": "API-CAT-03 - GET /api/categories/all",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-CAT-03 (FR-CAT-01 · BR-07).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/categories/all",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "categories",
+            "all"
+          ]
+        },
+        "description": "- **Mã API:** API-CAT-03\n- **SRS (FR / BR):** FR-CAT-01 · BR-07\n- **Quyền:** Public\n- **Profile & ENV:** Mặc định · ENV-01\n- **Lưu ý:** Đã smoke (SM-04, 26 danh mục)\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    },
+    {
+      "name": "API-CAT-04 - GET /api/shop/{sellerId}",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-CAT-04 (FR-CAT-02 · BR-08, BR-10).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/shop/{{sellerId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "shop",
+            "{{sellerId}}"
+          ]
+        },
+        "description": "- **Mã API:** API-CAT-04\n- **SRS (FR / BR):** FR-CAT-02 · BR-08, BR-10\n- **Quyền:** Public\n- **Profile & ENV:** Mặc định · ENV-01\n- **Lưu ý:** dùng ID seller01/seller02 từ seed\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    }
+  ]
+}

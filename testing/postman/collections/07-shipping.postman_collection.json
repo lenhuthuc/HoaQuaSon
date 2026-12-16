@@ -1,0 +1,169 @@
+{
+  "info": {
+    "_postman_id": "hqs-07-shipping",
+    "name": "Hoa Qua Son - 07 Shipping (3.7)",
+    "description": "TV4 · Hải · 4 API\n\nTra tỉnh, huyện, xã và phương thức vận chuyển. Dùng mã GHN Staging theo hướng dẫn dữ liệu mẫu.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "API-SHIP-01 - GET /api/shipping/provinces",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-SHIP-01 (FR-SHIP-01 · BR-06).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/shipping/provinces",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "shipping",
+            "provinces"
+          ]
+        },
+        "description": "- **Mã API:** API-SHIP-01\n- **SRS (FR / BR):** FR-SHIP-01 · BR-06\n- **Quyền:** Public (permitAll)\n- **Profile & ENV:** Mặc định · ENV-01, ENV-07\n- **Lưu ý:** Phân biệt dữ liệu từ GHN Staging với dữ liệu địa giới dự phòng.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    },
+    {
+      "name": "API-SHIP-02 - GET /api/shipping/districts",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-SHIP-02 (FR-SHIP-01 · BR-06).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/shipping/districts?provinceId=1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "shipping",
+            "districts"
+          ],
+          "query": [
+            {
+              "key": "provinceId",
+              "value": "1",
+              "disabled": false
+            }
+          ]
+        },
+        "description": "- **Mã API:** API-SHIP-02\n- **SRS (FR / BR):** FR-SHIP-01 · BR-06\n- **Quyền:** Public (permitAll)\n- **Profile & ENV:** Mặc định · ENV-01, ENV-07\n- **Lưu ý:** Dùng mã tỉnh GHN tương ứng (RISK-02).\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    },
+    {
+      "name": "API-SHIP-03 - GET /api/shipping/wards",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-SHIP-03 (FR-SHIP-01 · BR-06).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/shipping/wards?districtId=1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "shipping",
+            "wards"
+          ],
+          "query": [
+            {
+              "key": "districtId",
+              "value": "1",
+              "disabled": false
+            }
+          ]
+        },
+        "description": "- **Mã API:** API-SHIP-03\n- **SRS (FR / BR):** FR-SHIP-01 · BR-06\n- **Quyền:** Public (permitAll)\n- **Profile & ENV:** Mặc định · ENV-01, ENV-07\n- **Lưu ý:** Dùng mã quận, huyện GHN tương ứng (RISK-02).\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    },
+    {
+      "name": "API-SHIP-04 - GET /api/shipping/validate",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-SHIP-04 (FR-SHIP-02 · BR-06, BR-19, BR-23).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/shipping/validate?productId={{productId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "shipping",
+            "validate"
+          ],
+          "query": [
+            {
+              "key": "productId",
+              "value": "{{productId}}",
+              "disabled": false
+            },
+            {
+              "key": "toDistrictId",
+              "value": "{{toDistrictId}}",
+              "disabled": true
+            },
+            {
+              "key": "toWardCode",
+              "value": "{{toWardCode}}",
+              "disabled": true
+            }
+          ]
+        },
+        "description": "- **Mã API:** API-SHIP-04\n- **SRS (FR / BR):** FR-SHIP-02 · BR-06, BR-19, BR-23\n- **Quyền:** Public (permitAll)\n- **Profile & ENV:** Mặc định · ENV-07\n- **Lưu ý:** Kiểm tra phương thức khả dụng và phí GHN Staging trước khi đặt đơn.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    }
+  ]
+}

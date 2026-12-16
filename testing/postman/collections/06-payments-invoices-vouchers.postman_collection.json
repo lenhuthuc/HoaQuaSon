@@ -1,0 +1,663 @@
+{
+  "info": {
+    "_postman_id": "hqs-06-payments-invoices-vouchers",
+    "name": "Hoa Qua Son - 06 Payments, Invoices & Vouchers (3.6)",
+    "description": "TV4 · Hải · 14 API\n\nDùng đơn, hóa đơn và voucher thử riêng. Phân biệt callback mô phỏng với kết quả VNPay Sandbox hoặc MoMo Test.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "API-PAY-01 - POST /api/payments/createUrl",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-PAY-01 (FR-PAY-01 · BR-25, BR-27).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/payments/createUrl?totalPrice=100000&orderInfo=Thanh toan don {{orderId}}&orderId={{orderId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "payments",
+            "createUrl"
+          ],
+          "query": [
+            {
+              "key": "totalPrice",
+              "value": "100000",
+              "disabled": false
+            },
+            {
+              "key": "orderInfo",
+              "value": "Thanh toan don {{orderId}}",
+              "disabled": false
+            },
+            {
+              "key": "orderId",
+              "value": "{{orderId}}",
+              "disabled": false
+            }
+          ]
+        },
+        "description": "- **Mã API:** API-PAY-01\n- **SRS (FR / BR):** FR-PAY-01 · BR-25, BR-27\n- **Quyền:** Authenticated (JWT — qua .anyRequest().authenticated())\n- **Profile & ENV:** Mặc định · ENV-08\n- **Lưu ý:** Tách kết quả tạo URL local và giao dịch VNPay Sandbox.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    },
+    {
+      "name": "API-PAY-02 - POST /api/payments/createMoMoUrl",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-PAY-02 (FR-PAY-01 · BR-25, BR-27).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/payments/createMoMoUrl?totalPrice=100000&orderInfo=Thanh toan don {{orderId}}&orderId={{orderId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "payments",
+            "createMoMoUrl"
+          ],
+          "query": [
+            {
+              "key": "totalPrice",
+              "value": "100000",
+              "disabled": false
+            },
+            {
+              "key": "orderInfo",
+              "value": "Thanh toan don {{orderId}}",
+              "disabled": false
+            },
+            {
+              "key": "orderId",
+              "value": "{{orderId}}",
+              "disabled": false
+            }
+          ]
+        },
+        "description": "- **Mã API:** API-PAY-02\n- **SRS (FR / BR):** FR-PAY-01 · BR-25, BR-27\n- **Quyền:** Authenticated (JWT — qua .anyRequest().authenticated())\n- **Profile & ENV:** Mặc định · ENV-09\n- **Lưu ý:** Tách kết quả tạo URL local và giao dịch MoMo Test.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    },
+    {
+      "name": "API-PAY-03 - POST /api/payments/methods",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-PAY-03 (FR-PAY-01 · BR-25).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/payments/methods?name=TEST_METHOD",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "payments",
+            "methods"
+          ],
+          "query": [
+            {
+              "key": "name",
+              "value": "TEST_METHOD",
+              "disabled": false
+            }
+          ]
+        },
+        "description": "- **Mã API:** API-PAY-03\n- **SRS (FR / BR):** FR-PAY-01 · BR-25\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-01\n- **Lưu ý:** Lưu ý 10_testing_init_fixes đã seed 1=COD, 2=VNPAY, 3=MOMO\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    },
+    {
+      "name": "API-PAY-04 - GET /api/payments/vnpay/ipn",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-PAY-04 (FR-PAY-02 · BR-26).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/payments/vnpay/ipn?vnp_TxnRef={{orderId}}&vnp_Amount=10000000&vnp_ResponseCode=00&vnp_TransactionStatus=00&vnp_SecureHash=<ky_bang_khoa_thu_local>",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "payments",
+            "vnpay",
+            "ipn"
+          ],
+          "query": [
+            {
+              "key": "vnp_TxnRef",
+              "value": "{{orderId}}",
+              "disabled": false
+            },
+            {
+              "key": "vnp_Amount",
+              "value": "10000000",
+              "disabled": false
+            },
+            {
+              "key": "vnp_ResponseCode",
+              "value": "00",
+              "disabled": false
+            },
+            {
+              "key": "vnp_TransactionStatus",
+              "value": "00",
+              "disabled": false
+            },
+            {
+              "key": "vnp_SecureHash",
+              "value": "<ky_bang_khoa_thu_local>",
+              "disabled": false
+            }
+          ]
+        },
+        "description": "- **Mã API:** API-PAY-04\n- **SRS (FR / BR):** FR-PAY-02 · BR-26\n- **Quyền:** Public (permitAll trong SecurityConfig)\n- **Profile & ENV:** Mặc định · ENV-08\n- **Lưu ý:** Ghi rõ khi mô phỏng IPN với khóa thử local.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    },
+    {
+      "name": "API-PAY-05 - GET /api/payments/vnpay/return",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-PAY-05 (FR-PAY-02 · BR-26).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/payments/vnpay/return?vnp_TxnRef={{orderId}}&vnp_Amount=10000000&vnp_ResponseCode=00&vnp_TransactionStatus=00&vnp_SecureHash=<ky_bang_khoa_thu_local>",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "payments",
+            "vnpay",
+            "return"
+          ],
+          "query": [
+            {
+              "key": "vnp_TxnRef",
+              "value": "{{orderId}}",
+              "disabled": false
+            },
+            {
+              "key": "vnp_Amount",
+              "value": "10000000",
+              "disabled": false
+            },
+            {
+              "key": "vnp_ResponseCode",
+              "value": "00",
+              "disabled": false
+            },
+            {
+              "key": "vnp_TransactionStatus",
+              "value": "00",
+              "disabled": false
+            },
+            {
+              "key": "vnp_SecureHash",
+              "value": "<ky_bang_khoa_thu_local>",
+              "disabled": false
+            }
+          ]
+        },
+        "description": "- **Mã API:** API-PAY-05\n- **SRS (FR / BR):** FR-PAY-02 · BR-26\n- **Quyền:** Public (permitAll trong SecurityConfig)\n- **Profile & ENV:** Mặc định · ENV-08\n- **Lưu ý:** Tắt tự chuyển hướng để kiểm tra phản hồi ban đầu.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    },
+    {
+      "name": "API-PAY-06 - GET /api/payments/momo/return",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-PAY-06 (FR-PAY-02 · BR-26).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/payments/momo/return?orderId={{orderId}}&resultCode=0&message=Success",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "payments",
+            "momo",
+            "return"
+          ],
+          "query": [
+            {
+              "key": "orderId",
+              "value": "{{orderId}}",
+              "disabled": false
+            },
+            {
+              "key": "resultCode",
+              "value": "0",
+              "disabled": false
+            },
+            {
+              "key": "message",
+              "value": "Success",
+              "disabled": false
+            }
+          ]
+        },
+        "description": "- **Mã API:** API-PAY-06\n- **SRS (FR / BR):** FR-PAY-02 · BR-26\n- **Quyền:** Authenticated (CẢNH BÁO: không có permitAll cho /momo/** trong SecurityConfig)\n- **Profile & ENV:** Mặc định · ENV-09\n- **Lưu ý:** Đối chiếu quyền truy cập khi thiếu JWT.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    },
+    {
+      "name": "API-PAY-07 - POST /api/payments/momo/notify",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-PAY-07 (FR-PAY-02 · BR-26).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/payments/momo/notify",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "payments",
+            "momo",
+            "notify"
+          ]
+        },
+        "description": "- **Mã API:** API-PAY-07\n- **SRS (FR / BR):** FR-PAY-02 · BR-26\n- **Quyền:** Authenticated (CẢNH BÁO: không có permitAll cho /momo/** trong SecurityConfig)\n- **Profile & ENV:** Mặc định · ENV-09\n- **Lưu ý:** Kiểm tra HTTP status và resultCode khi nhận thông báo mô phỏng.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"partnerCode\": \"MOMO_TEST\",\n  \"orderId\": \"{{orderId}}\",\n  \"requestId\": \"req-{{orderId}}\",\n  \"amount\": 100000,\n  \"orderInfo\": \"Test MoMo IPN\",\n  \"orderType\": \"momo_wallet\",\n  \"transId\": 123456789,\n  \"resultCode\": 0,\n  \"message\": \"Success\",\n  \"payType\": \"qr\",\n  \"responseTime\": 1734200000000,\n  \"extraData\": \"\",\n  \"signature\": \"<ky_hmac_local>\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "API-PAY-08 - POST /api/invoices",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-PAY-08 (FR-INV-01 · BR-26, BR-28, BR-29).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/invoices?orderId={{orderId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "invoices"
+          ],
+          "query": [
+            {
+              "key": "orderId",
+              "value": "{{orderId}}",
+              "disabled": false
+            },
+            {
+              "key": "paymentMethodId",
+              "value": "1",
+              "disabled": true
+            }
+          ]
+        },
+        "description": "- **Mã API:** API-PAY-08\n- **SRS (FR / BR):** FR-INV-01 · BR-26, BR-28, BR-29\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-01\n- **Lưu ý:** cần orderId thử\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    },
+    {
+      "name": "API-PAY-09 - DELETE /api/invoices/{invoiceId}",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-PAY-09 (FR-INV-01 · BR-28).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/invoices/{{invoiceId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "invoices",
+            "{{invoiceId}}"
+          ]
+        },
+        "description": "- **Mã API:** API-PAY-09\n- **SRS (FR / BR):** FR-INV-01 · BR-28\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-01\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    },
+    {
+      "name": "API-PAY-10 - GET /api/vouchers/available",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-PAY-10 (FR-VOU-01 · BR-20, BR-21).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/vouchers/available",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "vouchers",
+            "available"
+          ]
+        },
+        "description": "- **Mã API:** API-PAY-10\n- **SRS (FR / BR):** FR-VOU-01 · BR-20, BR-21\n- **Quyền:** Public (permitAll)\n- **Profile & ENV:** Mặc định · ENV-01, ENV-12\n- **Lưu ý:** 4 mã seed sẵn sàng đọc lại\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    },
+    {
+      "name": "API-PAY-11 - POST /api/vouchers/validate",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-PAY-11 (FR-VOU-01, FR-VOU-02 · BR-20, BR-21, BR-22, BR-23).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/vouchers/validate?code={{voucherCode}}&orderAmount=200000",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "vouchers",
+            "validate"
+          ],
+          "query": [
+            {
+              "key": "code",
+              "value": "{{voucherCode}}",
+              "disabled": false
+            },
+            {
+              "key": "orderAmount",
+              "value": "200000",
+              "disabled": false
+            }
+          ]
+        },
+        "description": "- **Mã API:** API-PAY-11\n- **SRS (FR / BR):** FR-VOU-01, FR-VOU-02 · BR-20, BR-21, BR-22, BR-23\n- **Quyền:** Public (permitAll)\n- **Profile & ENV:** Mặc định · ENV-01, ENV-12\n- **Lưu ý:** Kiểm tra Q07, RISK-07, RISK-08\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    },
+    {
+      "name": "API-PAY-12 - POST /api/vouchers",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-PAY-12 (FR-VOU-01 · BR-20).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{sellerToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/vouchers",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "vouchers"
+          ]
+        },
+        "description": "- **Mã API:** API-PAY-12\n- **SRS (FR / BR):** FR-VOU-01 · BR-20\n- **Quyền:** Authenticated (JWT — kiểm tra vai trò Seller trong service)\n- **Profile & ENV:** Mặc định · ENV-01\n- **Lưu ý:** Đã dùng ở seed 11.6 · M2 dùng mã riêng test RISK-08\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"code\": \"M2TEST10\",\n  \"description\": \"Voucher test M2\",\n  \"discountType\": \"PERCENTAGE\",\n  \"discountValue\": 10,\n  \"minOrderAmount\": 100000,\n  \"maxDiscount\": 50000,\n  \"usageLimit\": 20,\n  \"startDate\": \"2026-12-15T00:00:00Z\",\n  \"endDate\": \"2027-03-15T23:59:59Z\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "API-PAY-13 - GET /api/vouchers/my-vouchers",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-PAY-13 (FR-VOU-01 · BR-20).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{sellerToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/vouchers/my-vouchers",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "vouchers",
+            "my-vouchers"
+          ]
+        },
+        "description": "- **Mã API:** API-PAY-13\n- **SRS (FR / BR):** FR-VOU-01 · BR-20\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-01, ENV-12\n- **Lưu ý:** Đã đối chiếu ở seed 11.6\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    },
+    {
+      "name": "API-PAY-14 - DELETE /api/vouchers/{id}",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-PAY-14 (FR-VOU-01 · BR-20).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{sellerToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/vouchers/{{voucherId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "vouchers",
+            "{{voucherId}}"
+          ]
+        },
+        "description": "- **Mã API:** API-PAY-14\n- **SRS (FR / BR):** FR-VOU-01 · BR-20\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-01\n- **Lưu ý:** Dùng voucher tạo riêng cho test xóa\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    }
+  ]
+}

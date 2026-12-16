@@ -1,0 +1,585 @@
+{
+  "info": {
+    "_postman_id": "hqs-05-orders",
+    "name": "Hoa Qua Son - 05 Orders (3.5)",
+    "description": "TV4 · Hải · 11 API\n\nDùng địa chỉ GHN hợp lệ. So sánh đặt từ giỏ với mua ngay, mã đơn khi tạo và khi đọc lại (OBS-001).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "API-ORD-01 - GET /api/orders/preview",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-ORD-01 (FR-ORD-01 · BR-17, BR-19, BR-22, BR-23).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/orders/preview",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "orders",
+            "preview"
+          ],
+          "query": [
+            {
+              "key": "discountVoucherCode",
+              "value": "{{voucherCode}}",
+              "disabled": true
+            },
+            {
+              "key": "shippingVoucherCode",
+              "value": "",
+              "disabled": true
+            },
+            {
+              "key": "deliveryType",
+              "value": "STANDARD",
+              "disabled": true
+            },
+            {
+              "key": "toDistrictId",
+              "value": "{{toDistrictId}}",
+              "disabled": true
+            },
+            {
+              "key": "toWardCode",
+              "value": "{{toWardCode}}",
+              "disabled": true
+            }
+          ]
+        },
+        "description": "- **Mã API:** API-ORD-01\n- **SRS (FR / BR):** FR-ORD-01 · BR-17, BR-19, BR-22, BR-23\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-07\n- **Lưu ý:** Kiểm tra giỏ, địa chỉ GHN và ngưỡng voucher (RISK-02, RISK-07).\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    },
+    {
+      "name": "API-ORD-02 - GET /api/orders/buy-now/preview",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-ORD-02 (FR-ORD-01 · BR-17, BR-19, BR-22, BR-23).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/orders/buy-now/preview?productId={{productId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "orders",
+            "buy-now",
+            "preview"
+          ],
+          "query": [
+            {
+              "key": "productId",
+              "value": "{{productId}}",
+              "disabled": false
+            },
+            {
+              "key": "quantity",
+              "value": "1",
+              "disabled": true
+            },
+            {
+              "key": "discountVoucherCode",
+              "value": "{{voucherCode}}",
+              "disabled": true
+            },
+            {
+              "key": "shippingVoucherCode",
+              "value": "",
+              "disabled": true
+            },
+            {
+              "key": "deliveryType",
+              "value": "STANDARD",
+              "disabled": true
+            },
+            {
+              "key": "toDistrictId",
+              "value": "{{toDistrictId}}",
+              "disabled": true
+            },
+            {
+              "key": "toWardCode",
+              "value": "{{toWardCode}}",
+              "disabled": true
+            }
+          ]
+        },
+        "description": "- **Mã API:** API-ORD-02\n- **SRS (FR / BR):** FR-ORD-01 · BR-17, BR-19, BR-22, BR-23\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-07\n- **Lưu ý:** Dùng sản phẩm còn hàng và mã địa chỉ GHN (RISK-02, RISK-07).\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    },
+    {
+      "name": "API-ORD-03 - POST /api/orders/create",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-ORD-03 (FR-ORD-02, FR-ORD-03 · BR-11, BR-14, BR-16..24).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/orders/create",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "orders",
+            "create"
+          ],
+          "query": [
+            {
+              "key": "paymentMethod",
+              "value": "1",
+              "disabled": true
+            },
+            {
+              "key": "voucherCode",
+              "value": "",
+              "disabled": true
+            },
+            {
+              "key": "discountVoucherCode",
+              "value": "{{voucherCode}}",
+              "disabled": true
+            },
+            {
+              "key": "shippingVoucherCode",
+              "value": "",
+              "disabled": true
+            },
+            {
+              "key": "deliveryType",
+              "value": "STANDARD",
+              "disabled": true
+            },
+            {
+              "key": "toDistrictId",
+              "value": "{{toDistrictId}}",
+              "disabled": true
+            },
+            {
+              "key": "toWardCode",
+              "value": "{{toWardCode}}",
+              "disabled": true
+            }
+          ]
+        },
+        "description": "- **Mã API:** API-ORD-03\n- **SRS (FR / BR):** FR-ORD-02, FR-ORD-03 · BR-11, BR-14, BR-16..24\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-07, ENV-08, ENV-09\n- **Lưu ý:** Thử COD với GHN Staging. Dùng voucher riêng để kiểm tra RISK-07 và RISK-08.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    },
+    {
+      "name": "API-ORD-04 - POST /api/orders/buy-now/create",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-ORD-04 (FR-ORD-02, FR-ORD-03 · BR-11, BR-14, BR-16..24).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/orders/buy-now/create?productId={{productId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "orders",
+            "buy-now",
+            "create"
+          ],
+          "query": [
+            {
+              "key": "productId",
+              "value": "{{productId}}",
+              "disabled": false
+            },
+            {
+              "key": "quantity",
+              "value": "1",
+              "disabled": true
+            },
+            {
+              "key": "paymentMethod",
+              "value": "1",
+              "disabled": true
+            },
+            {
+              "key": "voucherCode",
+              "value": "",
+              "disabled": true
+            },
+            {
+              "key": "discountVoucherCode",
+              "value": "{{voucherCode}}",
+              "disabled": true
+            },
+            {
+              "key": "shippingVoucherCode",
+              "value": "",
+              "disabled": true
+            },
+            {
+              "key": "deliveryType",
+              "value": "STANDARD",
+              "disabled": true
+            },
+            {
+              "key": "toDistrictId",
+              "value": "{{toDistrictId}}",
+              "disabled": true
+            },
+            {
+              "key": "toWardCode",
+              "value": "{{toWardCode}}",
+              "disabled": true
+            }
+          ]
+        },
+        "description": "- **Mã API:** API-ORD-04\n- **SRS (FR / BR):** FR-ORD-02, FR-ORD-03 · BR-11, BR-14, BR-16..24\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-07, ENV-08, ENV-09\n- **Lưu ý:** Thử COD với GHN Staging. Lưu orderId và orderNumber để đọc lại.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    },
+    {
+      "name": "API-ORD-05 - GET /api/orders/my-orders",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-ORD-05 (FR-ORD-04 · BR-30, BR-34).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/orders/my-orders",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "orders",
+            "my-orders"
+          ]
+        },
+        "description": "- **Mã API:** API-ORD-05\n- **SRS (FR / BR):** FR-ORD-04 · BR-30, BR-34\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-01\n- **Lưu ý:** Dùng đúng Buyer đã tạo đơn.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    },
+    {
+      "name": "API-ORD-06 - GET /api/orders/{orderId}",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-ORD-06 (FR-ORD-04 · BR-11, BR-30, BR-34).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/orders/{{orderId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "orders",
+            "{{orderId}}"
+          ]
+        },
+        "description": "- **Mã API:** API-ORD-06\n- **SRS (FR / BR):** FR-ORD-04 · BR-11, BR-30, BR-34\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-01\n- **Lưu ý:** Đối chiếu orderNumber với phản hồi tạo cùng đơn (OBS-001).\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    },
+    {
+      "name": "API-ORD-07 - POST /api/orders/{orderId}/retry-payment",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-ORD-07 (FR-PAY-03 · BR-16, BR-27).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/orders/{{orderId}}/retry-payment",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "orders",
+            "{{orderId}}",
+            "retry-payment"
+          ]
+        },
+        "description": "- **Mã API:** API-ORD-07\n- **SRS (FR / BR):** FR-PAY-03 · BR-16, BR-27\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-08, ENV-09\n- **Lưu ý:** Cần đơn PENDING_PAYMENT còn hạn.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    },
+    {
+      "name": "API-ORD-08 - PUT /api/orders/{orderId}/status",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-ORD-08 (FR-ORD-05 · BR-31, BR-32, BR-33, BR-34, BR-37).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/orders/{{orderId}}/status?status=FINISHED",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "orders",
+            "{{orderId}}",
+            "status"
+          ],
+          "query": [
+            {
+              "key": "status",
+              "value": "FINISHED",
+              "disabled": false
+            }
+          ]
+        },
+        "description": "- **Mã API:** API-ORD-08\n- **SRS (FR / BR):** FR-ORD-05 · BR-31, BR-32, BR-33, BR-34, BR-37\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-01\n- **Lưu ý:** kiểm tra Q04: Buyer xác nhận FINISHED từ SHIPPED\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    },
+    {
+      "name": "API-ORD-09 - DELETE /api/orders/{orderId}",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-ORD-09 (FR-ORD-05 · BR-16, BR-31, BR-33).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/orders/{{orderId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "orders",
+            "{{orderId}}"
+          ]
+        },
+        "description": "- **Mã API:** API-ORD-09\n- **SRS (FR / BR):** FR-ORD-05 · BR-16, BR-31, BR-33\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-01\n- **Lưu ý:** kiểm tra hủy đơn theo trạng thái\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    },
+    {
+      "name": "API-ORD-10 - GET /api/seller/orders",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-ORD-10 (FR-ORD-04 · BR-30, BR-34).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{sellerToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/seller/orders",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "seller",
+            "orders"
+          ]
+        },
+        "description": "- **Mã API:** API-ORD-10\n- **SRS (FR / BR):** FR-ORD-04 · BR-30, BR-34\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-01\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    },
+    {
+      "name": "API-ORD-11 - PUT /api/seller/orders/{orderId}/status",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-ORD-11 (FR-ORD-04 · BR-32, BR-33, BR-34).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{sellerToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/seller/orders/{{orderId}}/status?status=PREPARING",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "seller",
+            "orders",
+            "{{orderId}}",
+            "status"
+          ],
+          "query": [
+            {
+              "key": "status",
+              "value": "PREPARING",
+              "disabled": false
+            }
+          ]
+        },
+        "description": "- **Mã API:** API-ORD-11\n- **SRS (FR / BR):** FR-ORD-04 · BR-32, BR-33, BR-34\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-01\n- **Lưu ý:** Đối chiếu Q04 (người bán không được tự xác nhận FINISHED)\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    }
+  ]
+}

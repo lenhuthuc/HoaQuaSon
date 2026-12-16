@@ -1,0 +1,446 @@
+{
+  "info": {
+    "_postman_id": "hqs-01-auth-and-profile",
+    "name": "Hoa Qua Son - 01 Auth & Profile (3.1)",
+    "description": "TV1 · Nhân (nhóm trưởng) · 10 API\n\nĐăng nhập, hồ sơ và OTP. Mở Mailpit tại http://localhost:8025. Dùng tài khoản riêng nếu thử đổi mật khẩu.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "API-AUTH-01 - POST /api/user/auth/register",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-AUTH-01 (FR-AUTH-01 · BR-01, BR-02, BR-03).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/user/auth/register",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "user",
+            "auth",
+            "register"
+          ]
+        },
+        "description": "- **Mã API:** API-AUTH-01\n- **SRS (FR / BR):** FR-AUTH-01 · BR-01, BR-02, BR-03\n- **Quyền:** Public\n- **Profile & ENV:** Mặc định · ENV-01\n- **Lưu ý:** Đã smoke (SM-07)\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{testEmail}}\",\n  \"password\": \"{{testPassword}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "API-AUTH-02 - POST /api/user/auth/login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-AUTH-02 (FR-AUTH-02 · BR-04).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/user/auth/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "user",
+            "auth",
+            "login"
+          ]
+        },
+        "description": "- **Mã API:** API-AUTH-02\n- **SRS (FR / BR):** FR-AUTH-02 · BR-04\n- **Quyền:** Public\n- **Profile & ENV:** Mặc định · ENV-01, ENV-03, ENV-04\n- **Lưu ý:** Đã smoke (SM-08, 00 - Auth)\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{buyer01Email}}\",\n  \"password\": \"{{buyer01Password}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "API-AUTH-03 - POST /api/user/auth/logout",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-AUTH-03 (FR-AUTH-02 · BR-04).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/user/auth/logout",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "user",
+            "auth",
+            "logout"
+          ]
+        },
+        "description": "- **Mã API:** API-AUTH-03\n- **SRS (FR / BR):** FR-AUTH-02 · BR-04\n- **Quyền:** Public (Bearer nếu thu hồi token)\n- **Profile & ENV:** Mặc định · ENV-03, ENV-04\n- **Lưu ý:** kiểm tra cả có/không token\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    },
+    {
+      "name": "API-AUTH-04 - GET /api/user/refresh",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-AUTH-04 (FR-AUTH-02 · BR-04).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{refreshToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/user/refresh",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "user",
+            "refresh"
+          ]
+        },
+        "description": "- **Mã API:** API-AUTH-04\n- **SRS (FR / BR):** FR-AUTH-02 · BR-04\n- **Quyền:** USER / ADMIN (SecurityConfig chặn 401 nếu thiếu JWT)\n- **Profile & ENV:** Mặc định · ENV-03, ENV-04\n- **Lưu ý:** Lưu ý SecurityConfig yêu cầu JWT ở /api/user/**\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    },
+    {
+      "name": "API-AUTH-05 - POST /api/user/auth/reset-password",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-AUTH-05 (FR-AUTH-03 · BR-05).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/user/auth/reset-password?email={{testEmail}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "user",
+            "auth",
+            "reset-password"
+          ],
+          "query": [
+            {
+              "key": "email",
+              "value": "{{testEmail}}",
+              "disabled": false
+            }
+          ]
+        },
+        "description": "- **Mã API:** API-AUTH-05\n- **SRS (FR / BR):** FR-AUTH-03 · BR-05\n- **Quyền:** Public\n- **Profile & ENV:** Mặc định · ENV-03, ENV-06\n- **Lưu ý:** Lấy OTP của tài khoản thử tại Mailpit.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    },
+    {
+      "name": "API-AUTH-06 - POST /api/user/auth/verify-otp",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-AUTH-06 (FR-AUTH-03 · BR-05).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/user/auth/verify-otp?email={{testEmail}}&otp={{otpCode}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "user",
+            "auth",
+            "verify-otp"
+          ],
+          "query": [
+            {
+              "key": "email",
+              "value": "{{testEmail}}",
+              "disabled": false
+            },
+            {
+              "key": "otp",
+              "value": "{{otpCode}}",
+              "disabled": false
+            }
+          ]
+        },
+        "description": "- **Mã API:** API-AUTH-06\n- **SRS (FR / BR):** FR-AUTH-03 · BR-05\n- **Quyền:** Public\n- **Profile & ENV:** Mặc định · ENV-03, ENV-06\n- **Lưu ý:** Đối chiếu OTP và tài khoản nhận thư.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    },
+    {
+      "name": "API-AUTH-07 - POST /api/user/auth/change-password",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-AUTH-07 (FR-AUTH-03 · BR-02, BR-05).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/user/auth/change-password?email={{testEmail}}&newPassword={{testPassword}}&otp={{otpCode}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "user",
+            "auth",
+            "change-password"
+          ],
+          "query": [
+            {
+              "key": "email",
+              "value": "{{testEmail}}",
+              "disabled": false
+            },
+            {
+              "key": "newPassword",
+              "value": "{{testPassword}}",
+              "disabled": false
+            },
+            {
+              "key": "otp",
+              "value": "{{otpCode}}",
+              "disabled": false
+            }
+          ]
+        },
+        "description": "- **Mã API:** API-AUTH-07\n- **SRS (FR / BR):** FR-AUTH-03 · BR-02, BR-05\n- **Quyền:** Public\n- **Profile & ENV:** Mặc định · ENV-03, ENV-06\n- **Lưu ý:** Dùng tài khoản phụ. Kiểm tra đăng nhập bằng mật khẩu mới.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    },
+    {
+      "name": "API-AUTH-08 - GET /api/user/profile",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-AUTH-08 (FR-AUTH-04 · BR-06).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/user/profile",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "user",
+            "profile"
+          ]
+        },
+        "description": "- **Mã API:** API-AUTH-08\n- **SRS (FR / BR):** FR-AUTH-04 · BR-06\n- **Quyền:** USER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-01, ENV-04\n- **Lưu ý:** Đã smoke (SM-09)\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      }
+    },
+    {
+      "name": "API-AUTH-09 - PUT /api/user/updation/{id}",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-AUTH-09 (FR-AUTH-04 · BR-06).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/user/updation/{{userId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "user",
+            "updation",
+            "{{userId}}"
+          ]
+        },
+        "description": "- **Mã API:** API-AUTH-09\n- **SRS (FR / BR):** FR-AUTH-04 · BR-06\n- **Quyền:** USER / ADMIN (kiểm tra chính chủ/Admin)\n- **Profile & ENV:** Mặc định · ENV-01, ENV-04\n- **Lưu ý:** Đã dùng ở seed 11.3 · M2 test RISK-01 (địa giới trùng tên)\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"KCPM Test User\",\n  \"phone\": \"0900000099\",\n  \"province\": \"Thành phố Hà Nội\",\n  \"district\": \"Quận Ba Đình\",\n  \"ward\": \"Phường Trúc Bạch\",\n  \"streetDetail\": \"123 Duong Thu\",\n  \"ghnProvinceId\": 1,\n  \"ghnDistrictId\": 1,\n  \"ghnWardCode\": \"00004\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "API-AUTH-10 - POST /api/user/profile/avatar",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-AUTH-10 (FR-AUTH-04 · BR-06).",
+              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
+              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/user/profile/avatar",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "user",
+            "profile",
+            "avatar"
+          ]
+        },
+        "description": "- **Mã API:** API-AUTH-10\n- **SRS (FR / BR):** FR-AUTH-04 · BR-06\n- **Quyền:** USER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-05\n- **Lưu ý:** Đọc lại avatar qua đường dẫn từ hồ sơ. Nếu là đường dẫn tương đối, ghép với {{baseUrl}}.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng.",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": [],
+              "disabled": false
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

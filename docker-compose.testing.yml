@@ -1,0 +1,298 @@
+# Hoa Quả Sơn — Docker Compose Testing (D5.1–D5.5)
+# Chạy kèm: docker compose -p hqs-testing -f docker-compose.testing.yml --env-file .env.testing.local up -d
+
+services:
+  # ─────────── 7 SERVICE MẶC ĐỊNH ───────────
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: hoaquason
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    ports:
+      - "${POSTGRES_HOST_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./db/migration/postgres/00_schema.sql:/docker-entrypoint-initdb.d/01_00_schema.sql:ro
+      - ./db/migration/postgres/01_init.sql:/docker-entrypoint-initdb.d/02_01_init.sql:ro
+      - ./db/migration/postgres/04_vietnam_units_from.sql:/docker-entrypoint-initdb.d/03_04_vietnam_units_from.sql:ro
+      - ./db/migration/postgres/02_data.sql:/docker-entrypoint-initdb.d/04_02_data.sql:ro
+      - ./db/migration/postgres/05_fix_address_schema.sql:/docker-entrypoint-initdb.d/05_05_fix_address_schema.sql:ro
+      - ./db/migration/postgres/09_traceability_batches_milestones.sql:/docker-entrypoint-initdb.d/06_09_traceability_batches_milestones.sql:ro
+      - ./db/migration/postgres/10_return_requests.sql:/docker-entrypoint-initdb.d/07_10_return_requests.sql:ro
+      - ./db/migration/postgres/11_fix_return_request_status_check.sql:/docker-entrypoint-initdb.d/08_11_fix_return_request_status_check.sql:ro
+      - ./db/migration/postgres/12_multi_vendor_order_split.sql:/docker-entrypoint-initdb.d/09_12_multi_vendor_order_split.sql:ro
+      - ./testing/database/init/10_testing_init_fixes.sql:/docker-entrypoint-initdb.d/10_testing_init_fixes.sql:ro
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d hoaquason"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  mongodb:
+    image: mongo:7
+    ports:
+      - "${MONGO_HOST_PORT:-27017}:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    command: redis-server --requirepass ${REDIS_PASSWORD:-redis123}
+    ports:
+      - "${REDIS_HOST_PORT:-6379}:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD:-redis123}", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  seaweedfs:
+    image: chrislusf/seaweedfs:latest
+    command: ["mini", "-dir=/data", "-s3.port=80"]
+    environment:
+      AWS_ACCESS_KEY_ID: ${S3_ACCESS_KEY:?Vui long dien S3_ACCESS_KEY trong .env.testing.local}
+      AWS_SECRET_ACCESS_KEY: ${S3_SECRET_KEY:?Vui long dien S3_SECRET_KEY trong .env.testing.local}
+      S3_BUCKET: ${S3_BUCKET:-hoaquason}
+    ports:
+      - "${SEAWEEDFS_HOST_PORT:-8333}:80"
+    volumes:
+      - seaweedfs_data:/data
+    networks:
+      backend:
+        aliases:
+          - local.r2.cloudflarestorage.com
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "${MAILPIT_HOST_PORT:-8025}:8025"
+    networks:
+      - backend
+
+  spring-service:
+    build:
+      context: ./Ecommerce
+      dockerfile: Dockerfile
+    ports:
+      - "${SPRING_HOST_PORT:-8080}:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/hoaquason
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      SPRING_DATA_MONGODB_URI: mongodb://mongodb:27017/hoaquason
+      SPRING_DATA_REDIS_HOST: redis
+      SPRING_DATA_REDIS_PORT: 6379
+      SPRING_DATA_REDIS_PASSWORD: ${REDIS_PASSWORD:-redis123}
+      ADMIN_EMAILS: ${ADMIN_EMAILS:-admin01@example.test}
+      JWT_SECRET: ${JWT_SECRET:?Vui long dien JWT_SECRET trong .env.testing.local}
+      # Storage S3 local (SeaweedFS qua alias *.r2.cloudflarestorage.com để backend tự rewrite URL cho client)
+      CLOUDFLARE_R2_ENDPOINT: http://local.r2.cloudflarestorage.com
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:?Vui long dien S3_ACCESS_KEY trong .env.testing.local}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:?Vui long dien S3_SECRET_KEY trong .env.testing.local}
+      S3_BUCKET: ${S3_BUCKET:-hoaquason}
+      # Khóa cứng Mailpit local (chặn fallback về Gmail chủ repo)
+      SPRING_MAIL_HOST: mailpit
+      SPRING_MAIL_PORT: 1025
+      SPRING_MAIL_USERNAME: ""
+      SPRING_MAIL_PASSWORD: ""
+      SPRING_MAIL_PROPERTIES_MAIL_SMTP_AUTH: "false"
+      SPRING_MAIL_PROPERTIES_MAIL_SMTP_STARTTLS_ENABLE: "false"
+      MAIL_USERNAME: ""
+      MAIL_PASSWORD: ""
+      # Khóa cứng URL localhost & tắt cron OCOP lúc 2h sáng
+      APP_PUBLIC_BASE_URL: http://localhost:${GATEWAY_HOST_PORT:-3000}
+      APP_FRONTEND_BASE_URL: http://localhost:${FRONTEND_HOST_PORT:-3001}
+      OCOP_CRAWLER_CRON: "-"
+      # Thanh toán (khóa local bắt buộc, URL callback localhost)
+      VNPAY_TMN_CODE: ${VNPAY_TMN_CODE:?Vui long dien VNPAY_TMN_CODE trong .env.testing.local}
+      VNPAY_HASH_SECRET: ${VNPAY_HASH_SECRET:?Vui long dien VNPAY_HASH_SECRET trong .env.testing.local}
+      VNPAY_RETURN_URL: http://localhost:${GATEWAY_HOST_PORT:-3000}/api/payments/vnpay/return
+      VNPAY_FRONTEND_RETURN_URL: http://localhost:${FRONTEND_HOST_PORT:-3001}/payment/return
+      VNPAY_IPN_URL: http://localhost:${GATEWAY_HOST_PORT:-3000}/api/payments/vnpay/ipn
+      MOMO_PARTNER_CODE: ${MOMO_PARTNER_CODE:?Vui long dien MOMO_PARTNER_CODE trong .env.testing.local}
+      MOMO_ACCESS_KEY: ${MOMO_ACCESS_KEY:?Vui long dien MOMO_ACCESS_KEY trong .env.testing.local}
+      MOMO_SECRET_KEY: ${MOMO_SECRET_KEY:?Vui long dien MOMO_SECRET_KEY trong .env.testing.local}
+      MOMO_ENDPOINT: ${MOMO_ENDPOINT:-https://test-payment.momo.vn/v2/gateway/api/create}
+      MOMO_RETURN_URL: http://localhost:${GATEWAY_HOST_PORT:-3000}/payment/return
+      MOMO_NOTIFY_URL: http://localhost:${SPRING_HOST_PORT:-8080}/api/payments/momo/notify
+
+      GHN_TOKEN: ${GHN_TOKEN:-}
+      GHN_SHOP_ID: ${GHN_SHOP_ID:-}
+      GHN_BASE_URL: ${GHN_BASE_URL:-https://dev-online-gateway.ghn.vn/shiip/public-api}
+      GHN_DEFAULT_FROM_DISTRICT_ID: ${GHN_DEFAULT_FROM_DISTRICT_ID:-1542}
+      GHN_DEFAULT_FROM_WARD_CODE: ${GHN_DEFAULT_FROM_WARD_CODE:-21012}
+      FACEBOOK_TOKEN_ENCRYPTION_KEY: ${FACEBOOK_TOKEN_ENCRYPTION_KEY:?Vui long dien FACEBOOK_TOKEN_ENCRYPTION_KEY trong .env.testing.local}
+      FACEBOOK_APP_ID: ${FACEBOOK_APP_ID:-}
+      FACEBOOK_APP_SECRET: ${FACEBOOK_APP_SECRET:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      mongodb:
+        condition: service_healthy
+      seaweedfs:
+        condition: service_started
+      mailpit:
+        condition: service_started
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "wget -qO- http://localhost:8080/health >/dev/null 2>&1 || exit 1",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 25
+      start_period: 30s
+    volumes:
+      - spring_uploads:/app/uploads
+    networks:
+      - backend
+
+  gateway:
+    build:
+      context: ./services/gateway
+      dockerfile: Dockerfile
+    ports:
+      - "${GATEWAY_HOST_PORT:-3000}:3000"
+    environment:
+      PORT: 3000
+      JWT_SECRET: ${JWT_SECRET:?Vui long dien JWT_SECRET trong .env.testing.local}
+      CORS_ORIGINS: "http://localhost:${GATEWAY_HOST_PORT:-3000},http://localhost:${FRONTEND_HOST_PORT:-3001},http://localhost:3002"
+      SPRING_URL: http://spring-service:8080
+      FASTAPI_URL: http://fastapi-service:8000
+      MEDIAMTX_API: http://mediamtx:9997
+      REDIS_URL: redis://:${REDIS_PASSWORD:-redis123}@redis:6379
+      NEXT_PUBLIC_WHIP_URL: http://localhost:${MEDIAMTX_WHIP_HOST_PORT:-8889}
+      NEXT_PUBLIC_HLS_URL: http://localhost:${MEDIAMTX_HLS_HOST_PORT:-8888}
+    depends_on:
+      spring-service:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "wget -qO- http://localhost:3000/health >/dev/null 2>&1 || exit 1",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - gateway_uploads:/app/uploads
+    networks:
+      - backend
+
+  # ─────────── PROFILE TÙY CHỌN: ai ───────────
+  qdrant:
+    profiles: ["ai"]
+    image: qdrant/qdrant:v1.12.6
+    ports:
+      - "${QDRANT_HTTP_HOST_PORT:-6333}:6333"
+      - "${QDRANT_GRPC_HOST_PORT:-6334}:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    networks:
+      - backend
+
+  fastapi-service:
+    profiles: ["ai"]
+    build:
+      context: ./services/fastapi-service
+      dockerfile: Dockerfile
+    ports:
+      - "${FASTAPI_HOST_PORT:-8000}:8000"
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      CEREBRAS_API_KEY: ${CEREBRAS_API_KEY:-}
+      QDRANT_HOST: qdrant
+      QDRANT_PORT: 6333
+      MONGO_URL: mongodb://mongodb:27017/hoaquason
+      REDIS_URL: redis://:${REDIS_PASSWORD:-redis123}@redis:6379
+      SPRING_SERVICE_URL: http://spring-service:8080
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      qdrant:
+        condition: service_started
+    volumes:
+      - ./README.md:/README.md:ro
+      - ./services/fastapi-service/data:/app/data
+    networks:
+      - backend
+
+  # ─────────── PROFILE TÙY CHỌN: livestream ───────────
+  mediamtx:
+    profiles: ["livestream"]
+    build:
+      context: ./vendor/mediamtx
+      dockerfile: Dockerfile
+    ports:
+      - "${MEDIAMTX_WHIP_HOST_PORT:-8889}:8889"
+      - "8189:8189/udp"
+      - "${MEDIAMTX_HLS_HOST_PORT:-8888}:8888"
+      - "8554:8554"
+      - "9997:9997"
+    volumes:
+      - ./vendor/mediamtx/mediamtx.yml:/mediamtx.yml:ro
+    networks:
+      - backend
+
+  # ─────────── PROFILE TÙY CHỌN: frontend ───────────
+  frontend:
+    profiles: ["frontend"]
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:${GATEWAY_HOST_PORT:-3000}
+        NEXT_PUBLIC_HLS_URL: http://localhost:${MEDIAMTX_HLS_HOST_PORT:-8888}
+        NEXT_PUBLIC_WS_URL: ws://localhost:${GATEWAY_HOST_PORT:-3000}
+        NEXT_PUBLIC_WHIP_URL: http://localhost:${MEDIAMTX_WHIP_HOST_PORT:-8889}
+        INTERNAL_API_URL: http://gateway:3000
+    ports:
+      - "${FRONTEND_HOST_PORT:-3001}:3000"
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:${GATEWAY_HOST_PORT:-3000}
+      NEXT_PUBLIC_HLS_URL: http://localhost:${MEDIAMTX_HLS_HOST_PORT:-8888}
+      NEXT_PUBLIC_WS_URL: ws://localhost:${GATEWAY_HOST_PORT:-3000}
+      NEXT_PUBLIC_WHIP_URL: http://localhost:${MEDIAMTX_WHIP_HOST_PORT:-8889}
+      INTERNAL_API_URL: http://gateway:3000
+    depends_on:
+      gateway:
+        condition: service_healthy
+    networks:
+      - backend
+
+  # Ghi chú profile `mock`: chỉ bổ sung WireMock nếu cần sau khi nhóm trưởng kiểm tra GHN Staging / MoMo Test (D3, D4.1).
+
+volumes:
+  postgres_data:
+  mongo_data:
+  redis_data:
+  seaweedfs_data:
+  spring_uploads:
+  gateway_uploads:
+  qdrant_data:
+
+networks:
+  backend:
+    driver: bridge
