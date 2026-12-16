@@ -62,17 +62,19 @@ services:
 
   seaweedfs:
     image: chrislusf/seaweedfs:latest
-    command: ["mini", "-dir=/data"]
+    command: ["mini", "-dir=/data", "-s3.port=80"]
     environment:
       AWS_ACCESS_KEY_ID: ${S3_ACCESS_KEY:?Vui long dien S3_ACCESS_KEY trong .env.testing.local}
       AWS_SECRET_ACCESS_KEY: ${S3_SECRET_KEY:?Vui long dien S3_SECRET_KEY trong .env.testing.local}
       S3_BUCKET: ${S3_BUCKET:-hoaquason}
     ports:
-      - "${SEAWEEDFS_HOST_PORT:-8333}:8333"
+      - "${SEAWEEDFS_HOST_PORT:-8333}:80"
     volumes:
       - seaweedfs_data:/data
     networks:
-      - backend
+      backend:
+        aliases:
+          - local.r2.cloudflarestorage.com
 
   mailpit:
     image: axllent/mailpit:latest
@@ -97,8 +99,8 @@ services:
       SPRING_DATA_REDIS_PASSWORD: ${REDIS_PASSWORD:-redis123}
       ADMIN_EMAILS: ${ADMIN_EMAILS:-admin01@example.test}
       JWT_SECRET: ${JWT_SECRET:?Vui long dien JWT_SECRET trong .env.testing.local}
-      # Storage S3 local (SeaweedFS)
-      CLOUDFLARE_R2_ENDPOINT: http://seaweedfs:8333
+      # Storage S3 local (SeaweedFS qua alias *.r2.cloudflarestorage.com để backend tự rewrite URL cho client)
+      CLOUDFLARE_R2_ENDPOINT: http://local.r2.cloudflarestorage.com
       S3_ACCESS_KEY: ${S3_ACCESS_KEY:?Vui long dien S3_ACCESS_KEY trong .env.testing.local}
       S3_SECRET_KEY: ${S3_SECRET_KEY:?Vui long dien S3_SECRET_KEY trong .env.testing.local}
       S3_BUCKET: ${S3_BUCKET:-hoaquason}
