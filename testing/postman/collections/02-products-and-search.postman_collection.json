@@ -1,9 +1,11 @@
 {
   "info": {
-    "_postman_id": "hqs-02-products-and-search",
+    "_postman_id": "bb9e5dfa-58ed-4bdf-9030-38042f6a024c",
     "name": "Hoa Qua Son - 02 Products & Search (3.2)",
     "description": "TV2 · Thơ · 17 API\n\nSản phẩm, giá thị trường và tương tác. Tạo sản phẩm thử riêng để kiểm tra sửa, xóa và tồn kho.",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60932703",
+    "_collection_link": "https://go.postman.co/collection/60932703-bb9e5dfa-58ed-4bdf-9030-38042f6a024c?source=collection_link"
   },
   "item": [
     {
@@ -14,9 +16,14 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-PROD-01 (FR-PROD-01 · BR-08, BR-10).",
-              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
-              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+              "pm.test(\"HTTP 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Response là JSON và không rỗng\", function () {",
+              "    const data = pm.response.json();",
+              "    pm.expect(data).to.not.be.empty;",
+              "});",
+              ""
             ]
           }
         }
@@ -47,7 +54,8 @@
           ]
         },
         "description": "- **Mã API:** API-PROD-01\n- **SRS (FR / BR):** FR-PROD-01 · BR-08, BR-10\n- **Quyền:** Public\n- **Profile & ENV:** Mặc định · ENV-01\n- **Lưu ý:** Đã smoke (SM-06, 12 SP mẫu) (loại trùng alias '/')\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
-      }
+      },
+      "response": []
     },
     {
       "name": "API-PROD-02 - GET /api/products/{id}",
@@ -57,9 +65,10 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-PROD-02 (FR-PROD-01 · BR-08, BR-10).",
-              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
-              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              ""
             ]
           }
         }
@@ -68,18 +77,53 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "{{baseUrl}}/api/products/{{productId}}",
+          "raw": "{{baseUrl}}/api/products/1",
           "host": [
             "{{baseUrl}}"
           ],
           "path": [
             "api",
             "products",
-            "{{productId}}"
+            "1"
           ]
         },
         "description": "- **Mã API:** API-PROD-02\n- **SRS (FR / BR):** FR-PROD-01 · BR-08, BR-10\n- **Quyền:** Public\n- **Profile & ENV:** Mặc định · ENV-01\n- **Lưu ý:** Đã dùng đối chiếu ở seed 11.5\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
-      }
+      },
+      "response": []
+    },
+    {
+      "name": "API-PROD-02 - Not Found (404)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", function () {",
+              "    pm.response.to.have.status(404);",
+              "});",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/products/999999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "products",
+            "999999"
+          ]
+        },
+        "description": "- **Mã API:** API-PROD-02\n    \n- **SRS (FR / BR):** FR-PROD-01 · BR-08, BR-10\n    \n- **Quyền:** Public\n    \n- **Profile & ENV:** Mặc định · ENV-01\n    \n- **Lưu ý:** Đã dùng đối chiếu ở seed 11.5\n    \n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      },
+      "response": []
     },
     {
       "name": "API-PROD-03 - GET /api/products/products",
@@ -89,14 +133,73 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-PROD-03 (FR-PROD-01 · BR-08, BR-10).",
-              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
-              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+              "pm.test(\"HTTP 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Trả về mảng rỗng khi không khớp\", function () {",
+              "    const data = pm.response.json();",
+              "    pm.expect(data).to.be.an(\"array\").that.is.empty;",
+              "});",
+              "",
+              ""
             ]
           }
         }
       ],
       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/products/products?name=?name=Xoai",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "products",
+            "products"
+          ],
+          "query": [
+            {
+              "key": "name",
+              "value": "?name=Xoai"
+            },
+            {
+              "key": "noPage",
+              "value": "0",
+              "disabled": true
+            },
+            {
+              "key": "sizePage",
+              "value": "30",
+              "disabled": true
+            }
+          ]
+        },
+        "description": "- **Mã API:** API-PROD-03\n- **SRS (FR / BR):** FR-PROD-01 · BR-08, BR-10\n- **Quyền:** Public\n- **Profile & ENV:** Mặc định · ENV-01\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      },
+      "response": []
+    },
+    {
+      "name": "API-PROD-03 - Search Not Found",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer"
+        },
         "method": "GET",
         "header": [],
         "url": {
@@ -112,8 +215,7 @@
           "query": [
             {
               "key": "name",
-              "value": "Xoai",
-              "disabled": false
+              "value": "Xoai"
             },
             {
               "key": "noPage",
@@ -128,7 +230,8 @@
           ]
         },
         "description": "- **Mã API:** API-PROD-03\n- **SRS (FR / BR):** FR-PROD-01 · BR-08, BR-10\n- **Quyền:** Public\n- **Profile & ENV:** Mặc định · ENV-01\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
-      }
+      },
+      "response": []
     },
     {
       "name": "API-PROD-04 - GET /api/products/{id}/recommendations",
@@ -138,9 +241,13 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-PROD-04 (FR-PROD-04 · BR-08, BR-10).",
-              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
-              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+              "pm.test(\"HTTP 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Trả về danh sách gợi ý\", function () {",
+              "    pm.expect(pm.response.json()).to.be.an(\"array\");",
+              "});",
+              ""
             ]
           }
         }
@@ -161,7 +268,8 @@
           ]
         },
         "description": "- **Mã API:** API-PROD-04\n- **SRS (FR / BR):** FR-PROD-04 · BR-08, BR-10\n- **Quyền:** Public\n- **Profile & ENV:** Mặc định · ENV-01\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
-      }
+      },
+      "response": []
     },
     {
       "name": "API-PROD-05 - GET /api/products/{id}/img",
@@ -171,9 +279,14 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-PROD-05 (FR-PROD-01 · BR-08).",
-              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
-              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+              "pm.test(\"HTTP 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Content-Type là image/*\", function () {",
+              "    const contentType = pm.response.headers.get(\"Content-Type\");",
+              "    pm.expect(contentType).to.include(\"image/\");",
+              "});",
+              ""
             ]
           }
         }
@@ -194,7 +307,8 @@
           ]
         },
         "description": "- **Mã API:** API-PROD-05\n- **SRS (FR / BR):** FR-PROD-01 · BR-08\n- **Quyền:** Public\n- **Profile & ENV:** Mặc định · ENV-05\n- **Lưu ý:** Đã kiểm chứng ảnh mẫu 11.5 (HTTP 200 image/png)\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
-      }
+      },
+      "response": []
     },
     {
       "name": "API-PROD-06 - GET /api/products/{productId}/images/{imageId}",
@@ -204,9 +318,14 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-PROD-06 (FR-PROD-01 · BR-08).",
-              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
-              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+              "pm.test(\"HTTP 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Content-Type là image/*\", function () {",
+              "    const contentType = pm.response.headers.get(\"Content-Type\");",
+              "    pm.expect(contentType).to.include(\"image/\");",
+              "});",
+              ""
             ]
           }
         }
@@ -215,7 +334,7 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "{{baseUrl}}/api/products/{{productId}}/images/{{imageId}}",
+          "raw": "{{baseUrl}}/api/products/{{productId}}/images/1",
           "host": [
             "{{baseUrl}}"
           ],
@@ -224,11 +343,12 @@
             "products",
             "{{productId}}",
             "images",
-            "{{imageId}}"
+            "1"
           ]
         },
         "description": "- **Mã API:** API-PROD-06\n- **SRS (FR / BR):** FR-PROD-01 · BR-08\n- **Quyền:** Public\n- **Profile & ENV:** Mặc định · ENV-05\n- **Lưu ý:** Đã đối chiếu ở seed 11.5\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
-      }
+      },
+      "response": []
     },
     {
       "name": "API-PROD-07 - GET /api/market-prices",
@@ -238,9 +358,14 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-PROD-07 (FR-PROD-04 · BR-10).",
-              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
-              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+              "pm.test(\"HTTP 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Dữ liệu giá thị trường hợp lệ\", function () {",
+              "    const data = pm.response.json();",
+              "    pm.expect(data).to.not.be.empty;",
+              "});",
+              ""
             ]
           }
         }
@@ -259,7 +384,8 @@
           ]
         },
         "description": "- **Mã API:** API-PROD-07\n- **SRS (FR / BR):** FR-PROD-04 · BR-10\n- **Quyền:** Public\n- **Profile & ENV:** Mặc định · ENV-01\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
-      }
+      },
+      "response": []
     },
     {
       "name": "API-PROD-08 - GET /api/market-prices/search",
@@ -269,9 +395,15 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-PROD-08 (FR-PROD-04 · BR-10).",
-              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
-              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+              "pm.test(\"HTTP 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Trả về cấu trúc { success: true, data }\", function () {",
+              "    const res = pm.response.json();",
+              "    pm.expect(res.success).to.eql(true);",
+              "    pm.expect(res).to.have.property(\"data\");",
+              "});",
+              ""
             ]
           }
         }
@@ -292,13 +424,13 @@
           "query": [
             {
               "key": "name",
-              "value": "Xoai",
-              "disabled": false
+              "value": "Xoai"
             }
           ]
         },
         "description": "- **Mã API:** API-PROD-08\n- **SRS (FR / BR):** FR-PROD-04 · BR-10\n- **Quyền:** Public\n- **Profile & ENV:** Mặc định · ENV-01\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
-      }
+      },
+      "response": []
     },
     {
       "name": "API-PROD-09 - POST /api/user/products",
@@ -308,14 +440,25 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-PROD-09 (FR-PROD-02, FR-FB-01 · BR-08, BR-15, BR-55).",
-              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
-              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+              "pm.test(\"HTTP 200 hoặc 201\", function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+              "});",
+              ""
             ]
           }
         }
       ],
       "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{sellerToken}}",
+              "type": "string"
+            }
+          ]
+        },
         "method": "POST",
         "header": [
           {
@@ -323,6 +466,25 @@
             "value": "Bearer {{sellerToken}}"
           }
         ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "products",
+              "value": "{\n  \"productName\": \"San pham test M2\",\n  \"price\": -50000,\n  \"quantity\": 10,\n  \"unitWeightGrams\": 500,\n  \"totalStockWeightKg\": 5.0,\n  \"shelfLifeDays\": 7,\n  \"categoryId\": 1,\n  \"description\": \"Mo ta san pham test M2\",\n  \"batchId\": \"{{batchId}}\",\n  \"origin\": \"Da Nang\"\n}",
+              "type": "text",
+              "contentType": "application/json"
+            },
+            {
+              "key": "file",
+              "type": "file",
+              "src": [
+                "",
+                "/C:/Users/ADMIN/OneDrive/Ảnh/Screenshots/Screenshot 2026-12-20 032117.png"
+              ]
+            }
+          ]
+        },
         "url": {
           "raw": "{{baseUrl}}/api/user/products",
           "host": [
@@ -346,7 +508,46 @@
             }
           ]
         },
-        "description": "- **Mã API:** API-PROD-09\n- **SRS (FR / BR):** FR-PROD-02, FR-FB-01 · BR-08, BR-15, BR-55\n- **Quyền:** USER/ADMIN tại SecurityConfig + kiểm tra SELLER/ADMIN trong controller\n- **Profile & ENV:** Mặc định · ENV-01, ENV-05, ENV-11\n- **Lưu ý:** Tính 1 lần cho D4.3 · Đã dùng ở seed 11.5 (FB=false); M2 test RISK-04..06\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng.",
+        "description": "- **Mã API:** API-PROD-09\n- **SRS (FR / BR):** FR-PROD-02, FR-FB-01 · BR-08, BR-15, BR-55\n- **Quyền:** USER/ADMIN tại SecurityConfig + kiểm tra SELLER/ADMIN trong controller\n- **Profile & ENV:** Mặc định · ENV-01, ENV-05, ENV-11\n- **Lưu ý:** Tính 1 lần cho D4.3 · Đã dùng ở seed 11.5 (FB=false); M2 test RISK-04..06\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      },
+      "response": []
+    },
+    {
+      "name": "API-PROD-09 - Buyer Forbidden (403)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Chặn Buyer đăng sản phẩm (400 hoặc 403)\", function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([400, 403]);",
+              "    const res = pm.response.json();",
+              "    pm.expect(res.success).to.eql(false);",
+              "});",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{buyerToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{sellerToken}}"
+          }
+        ],
         "body": {
           "mode": "formdata",
           "formdata": [
@@ -354,18 +555,44 @@
               "key": "products",
               "value": "{\n  \"productName\": \"San pham test M2\",\n  \"price\": 50000,\n  \"quantity\": 10,\n  \"unitWeightGrams\": 500,\n  \"totalStockWeightKg\": 5.0,\n  \"shelfLifeDays\": 7,\n  \"categoryId\": 1,\n  \"description\": \"Mo ta san pham test M2\",\n  \"batchId\": \"{{batchId}}\",\n  \"origin\": \"Da Nang\"\n}",
               "type": "text",
-              "disabled": false,
               "contentType": "application/json"
             },
             {
               "key": "file",
               "type": "file",
-              "src": [],
-              "disabled": false
+              "src": [
+                "",
+                "/C:/Users/ADMIN/OneDrive/Ảnh/Screenshots/Screenshot 2026-12-20 032117.png"
+              ]
             }
           ]
-        }
-      }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/user/products",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "user",
+            "products"
+          ],
+          "query": [
+            {
+              "key": "publishToFacebook",
+              "value": "false",
+              "disabled": true
+            },
+            {
+              "key": "facebookPageId",
+              "value": "{{facebookPageId}}",
+              "disabled": true
+            }
+          ]
+        },
+        "description": "- **Mã API:** API-PROD-09\n- **SRS (FR / BR):** FR-PROD-02, FR-FB-01 · BR-08, BR-15, BR-55\n- **Quyền:** USER/ADMIN tại SecurityConfig + kiểm tra SELLER/ADMIN trong controller\n- **Profile & ENV:** Mặc định · ENV-01, ENV-05, ENV-11\n- **Lưu ý:** Tính 1 lần cho D4.3 · Đã dùng ở seed 11.5 (FB=false); M2 test RISK-04..06\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      },
+      "response": []
     },
     {
       "name": "API-PROD-10 - PUT /api/user/products/{id}",
@@ -375,14 +602,25 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-PROD-10 (FR-PROD-02 · BR-08, BR-15).",
-              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
-              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+              "pm.test(\"HTTP 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              ""
             ]
           }
         }
       ],
       "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{sellerToken}}",
+              "type": "string"
+            }
+          ]
+        },
         "method": "PUT",
         "header": [
           {
@@ -390,19 +628,6 @@
             "value": "Bearer {{sellerToken}}"
           }
         ],
-        "url": {
-          "raw": "{{baseUrl}}/api/user/products/{{productId}}",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "api",
-            "user",
-            "products",
-            "{{productId}}"
-          ]
-        },
-        "description": "- **Mã API:** API-PROD-10\n- **SRS (FR / BR):** FR-PROD-02 · BR-08, BR-15\n- **Quyền:** USER/ADMIN tại SecurityConfig + kiểm tra SELLER/ADMIN trong controller\n- **Profile & ENV:** Mặc định · ENV-01, ENV-05\n- **Lưu ý:** Dùng sản phẩm riêng để không sửa bộ mẫu\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng.",
         "body": {
           "mode": "formdata",
           "formdata": [
@@ -410,18 +635,102 @@
               "key": "products",
               "value": "{\n  \"productName\": \"San pham test M2\",\n  \"price\": 50000,\n  \"quantity\": 10,\n  \"unitWeightGrams\": 500,\n  \"totalStockWeightKg\": 5.0,\n  \"shelfLifeDays\": 7,\n  \"categoryId\": 1,\n  \"description\": \"Mo ta san pham test M2\",\n  \"batchId\": \"{{batchId}}\",\n  \"origin\": \"Da Nang\"\n}",
               "type": "text",
-              "disabled": false,
               "contentType": "application/json"
             },
             {
               "key": "file",
               "type": "file",
-              "src": [],
-              "disabled": false
+              "src": [
+                "",
+                "/C:/Users/ADMIN/OneDrive/Ảnh/Screenshots/Screenshot 2026-12-20 032117.png"
+              ]
             }
           ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/user/products/13",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "user",
+            "products",
+            "13"
+          ]
+        },
+        "description": "- **Mã API:** API-PROD-10\n    \n- **SRS (FR / BR):** FR-PROD-02 · BR-08, BR-15\n    \n- **Quyền:** USER/ADMIN tại SecurityConfig + kiểm tra SELLER/ADMIN trong controller\n    \n- **Profile & ENV:** Mặc định · ENV-01, ENV-05\n    \n- **Lưu ý:** Dùng sản phẩm riêng để không sửa bộ mẫu\n    \n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      },
+      "response": []
+    },
+    {
+      "name": "API-PROD-10 - Seller02 Forbidden (403)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Chặn Seller khác sửa (403 Forbidden)\", function () {",
+              "    pm.response.to.have.status(403);",
+              "});",
+              ""
+            ]
+          }
         }
-      }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{seller02Token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{sellerToken}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "products",
+              "value": "{\n  \"productName\": \"San pham test M2\",\n  \"price\": 50000,\n  \"quantity\": 10,\n  \"unitWeightGrams\": 500,\n  \"totalStockWeightKg\": 5.0,\n  \"shelfLifeDays\": 7,\n  \"categoryId\": 1,\n  \"description\": \"Mo ta san pham test M2\",\n  \"batchId\": \"{{batchId}}\",\n  \"origin\": \"Da Nang\"\n}",
+              "type": "text",
+              "contentType": "application/json"
+            },
+            {
+              "key": "file",
+              "type": "file",
+              "src": [
+                "",
+                "/C:/Users/ADMIN/OneDrive/Ảnh/Screenshots/Screenshot 2026-12-20 032117.png"
+              ]
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/user/products/13",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "user",
+            "products",
+            "13"
+          ]
+        },
+        "description": "- **Mã API:** API-PROD-10\n    \n- **SRS (FR / BR):** FR-PROD-02 · BR-08, BR-15\n    \n- **Quyền:** USER/ADMIN tại SecurityConfig + kiểm tra SELLER/ADMIN trong controller\n    \n- **Profile & ENV:** Mặc định · ENV-01, ENV-05\n    \n- **Lưu ý:** Dùng sản phẩm riêng để không sửa bộ mẫu\n    \n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      },
+      "response": []
     },
     {
       "name": "API-PROD-11 - GET /api/seller/products",
@@ -431,14 +740,25 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-PROD-11 (FR-PROD-02 · BR-08).",
-              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
-              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+              "pm.test(\"HTTP 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              ""
             ]
           }
         }
       ],
       "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{sellerToken}}",
+              "type": "string"
+            }
+          ]
+        },
         "method": "GET",
         "header": [
           {
@@ -458,7 +778,8 @@
           ]
         },
         "description": "- **Mã API:** API-PROD-11\n- **SRS (FR / BR):** FR-PROD-02 · BR-08\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-01, ENV-04\n- **Lưu ý:** Đã đối chiếu ở 11.4–11.5\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
-      }
+      },
+      "response": []
     },
     {
       "name": "API-PROD-12 - DELETE /api/seller/products/{productId}",
@@ -468,23 +789,34 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-PROD-12 (FR-PROD-02 · BR-15).",
-              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
-              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+              "pm.test(\"Xóa thành công (200 hoặc 204)\", function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 204]);",
+              "});",
+              ""
             ]
           }
         }
       ],
       "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{sellerToken}}",
+              "type": "string"
+            }
+          ]
+        },
         "method": "DELETE",
         "header": [
           {
             "key": "Authorization",
-            "value": "Bearer {{sellerToken}}"
+            "value": "Bearer {{adminToken}}"
           }
         ],
         "url": {
-          "raw": "{{baseUrl}}/api/seller/products/{{productId}}",
+          "raw": "{{baseUrl}}/api/seller/products/7",
           "host": [
             "{{baseUrl}}"
           ],
@@ -492,11 +824,12 @@
             "api",
             "seller",
             "products",
-            "{{productId}}"
+            "7"
           ]
         },
         "description": "- **Mã API:** API-PROD-12\n- **SRS (FR / BR):** FR-PROD-02 · BR-15\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-01\n- **Lưu ý:** Dùng sản phẩm tạo riêng cho test xóa\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
-      }
+      },
+      "response": []
     },
     {
       "name": "API-PROD-13 - PUT /api/seller/products/{productId}/stock",
@@ -506,14 +839,25 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-PROD-13 (FR-PROD-02 · BR-15).",
-              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
-              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+              "pm.test(\"HTTP 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              ""
             ]
           }
         }
       ],
       "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{sellerToken}}",
+              "type": "string"
+            }
+          ]
+        },
         "method": "PUT",
         "header": [
           {
@@ -522,7 +866,7 @@
           }
         ],
         "url": {
-          "raw": "{{baseUrl}}/api/seller/products/{{productId}}/stock?quantity=20",
+          "raw": "{{baseUrl}}/api/seller/products/1/stock?quantity=0",
           "host": [
             "{{baseUrl}}"
           ],
@@ -530,19 +874,19 @@
             "api",
             "seller",
             "products",
-            "{{productId}}",
+            "1",
             "stock"
           ],
           "query": [
             {
               "key": "quantity",
-              "value": "20",
-              "disabled": false
+              "value": "0"
             }
           ]
         },
-        "description": "- **Mã API:** API-PROD-13\n- **SRS (FR / BR):** FR-PROD-02 · BR-15\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-01\n- **Lưu ý:** Dùng sản phẩm riêng\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
-      }
+        "description": "- **Mã API:** API-PROD-13\n    \n- **SRS (FR / BR):** FR-PROD-02 · BR-15\n    \n- **Quyền:** SELLER / ADMIN\n    \n- **Profile & ENV:** Mặc định · ENV-01\n    \n- **Lưu ý:** Dùng sản phẩm riêng\n    \n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      },
+      "response": []
     },
     {
       "name": "API-PROD-14 - PUT /api/seller/products/{productId}/visibility",
@@ -552,14 +896,25 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-PROD-14 (FR-PROD-03 · BR-09, BR-10, BR-11).",
-              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
-              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+              "pm.test(\"HTTP 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              ""
             ]
           }
         }
       ],
       "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{sellerToken}}",
+              "type": "string"
+            }
+          ]
+        },
         "method": "PUT",
         "header": [
           {
@@ -568,7 +923,7 @@
           }
         ],
         "url": {
-          "raw": "{{baseUrl}}/api/seller/products/{{productId}}/visibility",
+          "raw": "{{baseUrl}}/api/seller/products/13/visibility",
           "host": [
             "{{baseUrl}}"
           ],
@@ -576,12 +931,13 @@
             "api",
             "seller",
             "products",
-            "{{productId}}",
+            "13",
             "visibility"
           ]
         },
         "description": "- **Mã API:** API-PROD-14\n- **SRS (FR / BR):** FR-PROD-03 · BR-09, BR-10, BR-11\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-01\n- **Lưu ý:** kiểm chứng Q02 SP ẩn ở danh sách công khai/giỏ\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
-      }
+      },
+      "response": []
     },
     {
       "name": "API-PROD-15 - POST /api/interactions/record",
@@ -591,14 +947,25 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-PROD-15 (FR-PROD-05 · BR-10, BR-56).",
-              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
-              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+              "pm.test(\"HTTP 200 hoặc 201\", function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+              "});",
+              ""
             ]
           }
         }
       ],
       "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{buyerToken}}",
+              "type": "string"
+            }
+          ]
+        },
         "method": "POST",
         "header": [
           {
@@ -607,7 +974,7 @@
           }
         ],
         "url": {
-          "raw": "{{baseUrl}}/api/interactions/record?productId={{productId}}",
+          "raw": "{{baseUrl}}/api/interactions/record?productId=1",
           "host": [
             "{{baseUrl}}"
           ],
@@ -619,13 +986,13 @@
           "query": [
             {
               "key": "productId",
-              "value": "{{productId}}",
-              "disabled": false
+              "value": "1"
             }
           ]
         },
         "description": "- **Mã API:** API-PROD-15\n- **SRS (FR / BR):** FR-PROD-05 · BR-10, BR-56\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-01\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
-      }
+      },
+      "response": []
     },
     {
       "name": "API-PROD-16 - GET /api/interactions/my-recommendations",
@@ -635,14 +1002,29 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-PROD-16 (FR-PROD-05 · BR-10, BR-56).",
-              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
-              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+              "pm.test(\"HTTP 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Response hợp lệ\", function () {",
+              "    const res = pm.response.json();",
+              "    pm.expect(res).to.not.be.empty;",
+              "});",
+              ""
             ]
           }
         }
       ],
       "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{buyerToken}}",
+              "type": "string"
+            }
+          ]
+        },
         "method": "GET",
         "header": [
           {
@@ -662,10 +1044,61 @@
           ]
         },
         "description": "- **Mã API:** API-PROD-16\n- **SRS (FR / BR):** FR-PROD-05 · BR-10, BR-56\n- **Quyền:** Authenticated (JWT)\n- **Profile & ENV:** Mặc định · ENV-01\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
-      }
+      },
+      "response": []
     },
     {
       "name": "API-PROD-17 - GET /api/interactions/product/{productId}",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Admin gọi thành công (200 OK)\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{adminToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/interactions/product/11",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "interactions",
+            "product",
+            "11"
+          ]
+        },
+        "description": "- **Mã API:** API-PROD-17\n- **SRS (FR / BR):** FR-PROD-05 · BR-49, BR-56\n- **Quyền:** Authenticated (JWT — code ghi chú có thể cần ADMIN nhưng chưa chặn)\n- **Profile & ENV:** Mặc định · ENV-01\n- **Lưu ý:** Kiểm tra thực tế quyền USER vs ADMIN\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      },
+      "response": []
+    },
+    {
+      "name": "API-PROD-17 - Buyer Forbidden (403)",
       "event": [
         {
           "listen": "test",
@@ -700,7 +1133,58 @@
           ]
         },
         "description": "- **Mã API:** API-PROD-17\n- **SRS (FR / BR):** FR-PROD-05 · BR-49, BR-56\n- **Quyền:** Authenticated (JWT — code ghi chú có thể cần ADMIN nhưng chưa chặn)\n- **Profile & ENV:** Mặc định · ENV-01\n- **Lưu ý:** Kiểm tra thực tế quyền USER vs ADMIN\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
-      }
+      },
+      "response": []
+    },
+    {
+      "name": "API-PROD-17 - Seller Forbidden (403)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Chặn Seller (403 Forbidden)\", function () {",
+              "    pm.response.to.have.status(403);",
+              "});",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{sellerToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/interactions/product/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "interactions",
+            "product",
+            "1"
+          ]
+        },
+        "description": "- **Mã API:** API-PROD-17\n- **SRS (FR / BR):** FR-PROD-05 · BR-49, BR-56\n- **Quyền:** Authenticated (JWT — code ghi chú có thể cần ADMIN nhưng chưa chặn)\n- **Profile & ENV:** Mặc định · ENV-01\n- **Lưu ý:** Kiểm tra thực tế quyền USER vs ADMIN\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      },
+      "response": []
     }
   ]
 }

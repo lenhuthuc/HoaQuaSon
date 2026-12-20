@@ -1,9 +1,11 @@
 {
   "info": {
-    "_postman_id": "hqs-09-shop-management",
+    "_postman_id": "17c5712f-f37b-4e39-ba04-3f3caf8b9aab",
     "name": "Hoa Qua Son - 09 Shop Management (3.9)",
     "description": "TV2 · Thơ · 7 API\n\nDùng tài khoản mới cho ca nộp hồ sơ. Kiểm tra cài đặt, ảnh và thống kê bằng tài khoản người bán.",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60932703",
+    "_collection_link": "https://go.postman.co/collection/60932703-17c5712f-f37b-4e39-ba04-3f3caf8b9aab?source=collection_link"
   },
   "item": [
     {
@@ -14,14 +16,25 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-SHOP-01 (FR-SHOP-01 · BR-41).",
-              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
-              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+              "pm.test(\"HTTP 200 hoặc 201\", function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+              "});",
+              ""
             ]
           }
         }
       ],
       "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{buyerToken}}",
+              "type": "string"
+            }
+          ]
+        },
         "method": "POST",
         "header": [
           {
@@ -29,6 +42,43 @@
             "value": "Bearer {{buyerToken}}"
           }
         ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "idCardFront",
+              "type": "file",
+              "src": [
+                "",
+                "/C:/Users/ADMIN/OneDrive/Ảnh/Screenshots/Screenshot 2026-12-20 032117.png"
+              ]
+            },
+            {
+              "key": "idCardBack",
+              "type": "file",
+              "src": [
+                "",
+                "/C:/Users/ADMIN/OneDrive/Ảnh/Screenshots/Screenshot 2026-12-20 032117.png"
+              ]
+            },
+            {
+              "key": "businessLicense",
+              "type": "file",
+              "src": [
+                "",
+                "/C:/Users/ADMIN/OneDrive/Ảnh/Screenshots/Screenshot 2026-12-20 032117.png"
+              ]
+            },
+            {
+              "key": "foodSafetyDocument",
+              "type": "file",
+              "src": [
+                "",
+                "/C:/Users/ADMIN/OneDrive/Ảnh/Screenshots/Screenshot 2026-12-20 032117.png"
+              ]
+            }
+          ]
+        },
         "url": {
           "raw": "{{baseUrl}}/api/user/seller-applications/documents",
           "host": [
@@ -41,37 +91,9 @@
             "documents"
           ]
         },
-        "description": "- **Mã API:** API-SHOP-01\n- **SRS (FR / BR):** FR-SHOP-01 · BR-41\n- **Quyền:** USER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-05\n- **Lưu ý:** Đã dùng ở seed 11.3 (SeaweedFS)\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng.",
-        "body": {
-          "mode": "formdata",
-          "formdata": [
-            {
-              "key": "idCardFront",
-              "type": "file",
-              "src": [],
-              "disabled": false
-            },
-            {
-              "key": "idCardBack",
-              "type": "file",
-              "src": [],
-              "disabled": false
-            },
-            {
-              "key": "businessLicense",
-              "type": "file",
-              "src": [],
-              "disabled": true
-            },
-            {
-              "key": "foodSafetyDocument",
-              "type": "file",
-              "src": [],
-              "disabled": false
-            }
-          ]
-        }
-      }
+        "description": "- **Mã API:** API-SHOP-01\n- **SRS (FR / BR):** FR-SHOP-01 · BR-41\n- **Quyền:** USER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-05\n- **Lưu ý:** Đã dùng ở seed 11.3 (SeaweedFS)\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      },
+      "response": []
     },
     {
       "name": "API-SHOP-02 - POST /api/user/seller-applications",
@@ -81,14 +103,25 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-SHOP-02 (FR-SHOP-01 · BR-06, BR-41, BR-42, BR-43).",
-              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
-              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+              "pm.test(\"HTTP 200 hoặc 201\", function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+              "});",
+              ""
             ]
           }
         }
       ],
       "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{buyerToken}}",
+              "type": "string"
+            }
+          ]
+        },
         "method": "POST",
         "header": [
           {
@@ -100,6 +133,15 @@
             "value": "application/json"
           }
         ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"shopName\": \"KCPM Shop Test M2\",\n  \"contactEmail\": \"{{seller_test@example.com}}\",\n  \"contactPhone\": \"0900000088\",\n  \"pickupProvince\": \"Thành phố Đà Nẵng\",\n  \"pickupDistrict\": \"Quận Hải Châu\",\n  \"pickupWard\": \"Phường Thạch Thang\",\n  \"pickupGhnProvinceId\": 48,\n  \"pickupGhnDistrictId\": 492,\n  \"pickupGhnWardCode\": \"20233\",\n  \"pickupStreetDetail\": \"TEST KCPM M2\",\n  \"shippingProvider\": \"GHN\",\n  \"sellerType\": \"INDIVIDUAL\",\n  \"taxCode\": \"TEST-TAX-M2\",\n  \"foodSafetyDocumentType\": \"FOOD_SAFETY_COMMITMENT\",\n  \"foodSafetyDocumentUrl\": \"<url_tu_API-SHOP-01>\",\n  \"identityFullName\": \"KCPM Test Seller M2\",\n  \"identityNumber\": \"TEST-ID-M2\",\n  \"identityIssueDate\": \"2025-01-01\",\n  \"identityIssuePlace\": \"KCPM TEST\",\n  \"idCardFrontUrl\": \"<url_tu_API-SHOP-01>\",\n  \"idCardBackUrl\": \"<url_tu_API-SHOP-01>\",\n  \"agreedToTerms\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
         "url": {
           "raw": "{{baseUrl}}/api/user/seller-applications",
           "host": [
@@ -111,17 +153,9 @@
             "seller-applications"
           ]
         },
-        "description": "- **Mã API:** API-SHOP-02\n- **SRS (FR / BR):** FR-SHOP-01 · BR-06, BR-41, BR-42, BR-43\n- **Quyền:** USER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-01, ENV-06\n- **Lưu ý:** Đã dùng ở seed 11.3 · M2 tạo tài khoản mới test RISK-01, RISK-03\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng.",
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"shopName\": \"KCPM Shop Test M2\",\n  \"contactEmail\": \"{{testEmail}}\",\n  \"contactPhone\": \"0900000088\",\n  \"pickupProvince\": \"Thành phố Đà Nẵng\",\n  \"pickupDistrict\": \"Quận Hải Châu\",\n  \"pickupWard\": \"Phường Thạch Thang\",\n  \"pickupGhnProvinceId\": 48,\n  \"pickupGhnDistrictId\": 492,\n  \"pickupGhnWardCode\": \"20233\",\n  \"pickupStreetDetail\": \"TEST KCPM M2\",\n  \"shippingProvider\": \"GHN\",\n  \"sellerType\": \"INDIVIDUAL\",\n  \"taxCode\": \"TEST-TAX-M2\",\n  \"foodSafetyDocumentType\": \"FOOD_SAFETY_COMMITMENT\",\n  \"foodSafetyDocumentUrl\": \"<url_tu_API-SHOP-01>\",\n  \"identityFullName\": \"KCPM Test Seller M2\",\n  \"identityNumber\": \"TEST-ID-M2\",\n  \"identityIssueDate\": \"2025-01-01\",\n  \"identityIssuePlace\": \"KCPM TEST\",\n  \"idCardFrontUrl\": \"<url_tu_API-SHOP-01>\",\n  \"idCardBackUrl\": \"<url_tu_API-SHOP-01>\",\n  \"agreedToTerms\": true\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        }
-      }
+        "description": "- **Mã API:** API-SHOP-02\n- **SRS (FR / BR):** FR-SHOP-01 · BR-06, BR-41, BR-42, BR-43\n- **Quyền:** USER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-01, ENV-06\n- **Lưu ý:** Đã dùng ở seed 11.3 · M2 tạo tài khoản mới test RISK-01, RISK-03\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      },
+      "response": []
     },
     {
       "name": "API-SHOP-03 - GET /api/user/seller-applications/me",
@@ -131,14 +165,25 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-SHOP-03 (FR-SHOP-01 · BR-41, BR-42).",
-              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
-              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+              "pm.test(\"HTTP 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              ""
             ]
           }
         }
       ],
       "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{buyerToken}}",
+              "type": "string"
+            }
+          ]
+        },
         "method": "GET",
         "header": [
           {
@@ -159,7 +204,8 @@
           ]
         },
         "description": "- **Mã API:** API-SHOP-03\n- **SRS (FR / BR):** FR-SHOP-01 · BR-41, BR-42\n- **Quyền:** USER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-01\n- **Lưu ý:** Đã dùng ở seed 11.3–11.4\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
-      }
+      },
+      "response": []
     },
     {
       "name": "API-SHOP-04 - GET /api/seller/shop-settings",
@@ -169,14 +215,25 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-SHOP-04 (FR-SHOP-02 · BR-06, BR-41).",
-              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
-              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+              "pm.test(\"HTTP 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              ""
             ]
           }
         }
       ],
       "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{sellerToken}}",
+              "type": "string"
+            }
+          ]
+        },
         "method": "GET",
         "header": [
           {
@@ -196,7 +253,8 @@
           ]
         },
         "description": "- **Mã API:** API-SHOP-04\n- **SRS (FR / BR):** FR-SHOP-02 · BR-06, BR-41\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-01\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
-      }
+      },
+      "response": []
     },
     {
       "name": "API-SHOP-05 - PUT /api/seller/shop-settings",
@@ -206,14 +264,25 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-SHOP-05 (FR-SHOP-02 · BR-06, BR-41).",
-              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
-              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+              "pm.test(\"HTTP 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              ""
             ]
           }
         }
       ],
       "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{sellerToken}}",
+              "type": "string"
+            }
+          ]
+        },
         "method": "PUT",
         "header": [
           {
@@ -225,6 +294,15 @@
             "value": "application/json"
           }
         ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"shopName\": \"KCPM Farm Test M2\",\n  \"province\": \"Thành phố Đà Nẵng\",\n  \"district\": \"Quận Hải Châu\",\n  \"ward\": \"Phường Thạch Thang\",\n  \"streetDetail\": \"TEST M2\",\n  \"ghnProvinceId\": 48,\n  \"ghnDistrictId\": 492,\n  \"ghnWardCode\": \"20233\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
         "url": {
           "raw": "{{baseUrl}}/api/seller/shop-settings",
           "host": [
@@ -236,17 +314,9 @@
             "shop-settings"
           ]
         },
-        "description": "- **Mã API:** API-SHOP-05\n- **SRS (FR / BR):** FR-SHOP-02 · BR-06, BR-41\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-01\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng.",
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"shopName\": \"KCPM Farm Test M2\",\n  \"province\": \"Thành phố Đà Nẵng\",\n  \"district\": \"Quận Hải Châu\",\n  \"ward\": \"Phường Thạch Thang\",\n  \"streetDetail\": \"TEST M2\",\n  \"ghnProvinceId\": 48,\n  \"ghnDistrictId\": 492,\n  \"ghnWardCode\": \"20233\"\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        }
-      }
+        "description": "- **Mã API:** API-SHOP-05\n- **SRS (FR / BR):** FR-SHOP-02 · BR-06, BR-41\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-01\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      },
+      "response": []
     },
     {
       "name": "API-SHOP-06 - POST /api/seller/shop-settings/avatar",
@@ -256,14 +326,25 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-SHOP-06 (FR-SHOP-02 · BR-41).",
-              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
-              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+              "pm.test(\"HTTP 200 hoặc 201\", function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+              "});",
+              ""
             ]
           }
         }
       ],
       "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{sellerToken}}",
+              "type": "string"
+            }
+          ]
+        },
         "method": "POST",
         "header": [
           {
@@ -271,6 +352,19 @@
             "value": "Bearer {{sellerToken}}"
           }
         ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": [
+                "",
+                "/C:/Users/ADMIN/OneDrive/Ảnh/Screenshots/Screenshot 2026-12-20 032117.png"
+              ]
+            }
+          ]
+        },
         "url": {
           "raw": "{{baseUrl}}/api/seller/shop-settings/avatar",
           "host": [
@@ -283,19 +377,9 @@
             "avatar"
           ]
         },
-        "description": "- **Mã API:** API-SHOP-06\n- **SRS (FR / BR):** FR-SHOP-02 · BR-41\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-05\n- **Lưu ý:** Đọc lại ảnh từ hồ sơ shop sau khi lưu.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng.",
-        "body": {
-          "mode": "formdata",
-          "formdata": [
-            {
-              "key": "file",
-              "type": "file",
-              "src": [],
-              "disabled": false
-            }
-          ]
-        }
-      }
+        "description": "- **Mã API:** API-SHOP-06\n- **SRS (FR / BR):** FR-SHOP-02 · BR-41\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-05\n- **Lưu ý:** Đọc lại ảnh từ hồ sơ shop sau khi lưu.\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      },
+      "response": []
     },
     {
       "name": "API-SHOP-07 - GET /api/seller/dashboard",
@@ -305,14 +389,25 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "// TODO [M2 - Thành viên]: Bổ sung kiểm chứng cho API-SHOP-07 (FR-SHOP-03, FR-SHOP-04, FR-SHOP-05, FR-SHOP-06, FR-SHOP-07 · BR-44, BR-45, BR-46, BR-47, BR-48).",
-              "// Ví dụ: kiểm tra HTTP status, cấu trúc dữ liệu trả về, quyền truy cập và tác dụng phụ qua GET/Mailpit.",
-              "// Giữ nguyên bản gốc làm mẫu; nhân bản request cho các ca negative / phân quyền / giá trị biên."
+              "pm.test(\"HTTP 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              ""
             ]
           }
         }
       ],
       "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{sellerToken}}",
+              "type": "string"
+            }
+          ]
+        },
         "method": "GET",
         "header": [
           {
@@ -332,7 +427,57 @@
           ]
         },
         "description": "- **Mã API:** API-SHOP-07\n- **SRS (FR / BR):** FR-SHOP-03, FR-SHOP-04, FR-SHOP-05, FR-SHOP-06, FR-SHOP-07 · BR-44, BR-45, BR-46, BR-47, BR-48\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-01\n- **Lưu ý:** gồm tổng quan, doanh thu, tỷ lệ hủy, top SP\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
-      }
+      },
+      "response": []
+    },
+    {
+      "name": "API-SHOP-07 - Buyer Forbidden (403)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Chặn Buyer (403 Forbidden)\", function () {",
+              "    pm.response.to.have.status(403);",
+              "});",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{buyerToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{sellerToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/seller/dashboard",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "seller",
+            "dashboard"
+          ]
+        },
+        "description": "- **Mã API:** API-SHOP-07\n- **SRS (FR / BR):** FR-SHOP-03, FR-SHOP-04, FR-SHOP-05, FR-SHOP-06, FR-SHOP-07 · BR-44, BR-45, BR-46, BR-47, BR-48\n- **Quyền:** SELLER / ADMIN\n- **Profile & ENV:** Mặc định · ENV-01\n- **Lưu ý:** gồm tổng quan, doanh thu, tỷ lệ hủy, top SP\n\nĐiền dữ liệu trên máy bạn. Đối chiếu SRS, bổ sung kiểm tra vào phần sau phản hồi và lưu bằng chứng đã che thông tin riêng."
+      },
+      "response": []
     }
   ]
 }
